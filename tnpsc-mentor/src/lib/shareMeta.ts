@@ -165,6 +165,7 @@ export const SHARE_ROUTES: ShareRoute[] = [
     // that did not say which language would hand buyers the wrong track.
     group: 'group2',
     paths: ['/target-group-2-english', '/target-group-2/english'],
+    canonicalPath: '/target-group-2-english', // the sitemap URL; the alias must not compete
     title: groupTitle('group2', 'General English Test Series 2026'),
     description:
       '13 General English papers for the TNPSC Group II / IIA prelims — 10 unit-wise tests to the Code 495 syllabus weighting plus 3 full 200-question Grand Mocks, every question explained. ₹849, 90-day access.',
@@ -172,6 +173,7 @@ export const SHARE_ROUTES: ShareRoute[] = [
   {
     group: 'group2',
     paths: ['/target-group-2-tamil', '/target-group-2/tamil'],
+    canonicalPath: '/target-group-2-tamil',
     title: groupTitle('group2', 'General Tamil Test Series 2026'),
     description:
       '13 பொது தமிழ் papers for the TNPSC Group II / IIA prelims — 10 unit-wise tests to the Code 495 syllabus weighting plus 3 full 200-question Grand Mocks, every question explained. ₹849, 90-day access.',

@@ -119,6 +119,22 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <!-- Target Group 2 offer pages, one per language track (on sale). The
+       slash-shaped aliases are omitted: same page, same canonical. Group 1
+       offer pages are left out on purpose: Group 1 is retired
+       (group1_archived) and those pages only show the closed banner. -->
+  <url>
+    <loc>https://tnpscmentors.in/target-group-2-english</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tnpscmentors.in/target-group-2-tamil</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://tnpscmentors.in/privacy</loc>
     <lastmod>2026-07-18</lastmod>

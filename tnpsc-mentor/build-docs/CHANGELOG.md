@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-11-30
+- feat(seo-index-gaps): sitemap adds the Target Group 2 English/Tamil offer pages (Group 1 left out: retired); their slash aliases now carry a static canonical to the dash URL. Live nginx (on-box): www -> apex 301 on :80 and :443, `X-Robots-Tag: noindex, follow` on app.tnpscmentors.in.
+
 ## 2026-11-24
 - fix(roles-tests): passwordStrength test updated to the 8/12-char policy (code was right, test stale); suite fully green.
 - feat(web-light-only): website always white — dark mode + theme toggles removed on web only; Android unchanged.

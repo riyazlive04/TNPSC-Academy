@@ -144,3 +144,8 @@ Not covered by automated tests: the unlock endpoint's DB path (route handlers ha
 | /test-series `?native`: offer sheet still auto-opens | pass |
 | No render loop on the CA page (0 DOM mutations in 3s) | pass |
 - Kept as dialogs by decision: upsell popup (user), Thirukkural reference modal (a /thirukural page would need an App.tsx route; App.tsx carries someone else's WIP).
+
+## seo-index-gaps (2026-11-30)
+- vitest 231/231 (PowerShell), `tsc` clean, `vite build` ok; dist sitemap parses (26 URLs); dist/target-group-2/english + dist/target-group-2-tamil carry the static canonical.
+- Live: https/http www -> 301 apex with path kept; apex pages 200; app host + /api/health send X-Robots-Tag noindex, follow; nginx -t ok.
+

@@ -32,3 +32,11 @@ Long-form history lives in Claude memory + `docs/`. This file records decisions 
 - Question slugs assigned over ALL exported rows in created_at order, so approving a day later never moves an existing URL.
 - Section names/echo logic duplicated in scripts/ca-archive/sections.mjs (caMagazine.ts can't load outside Vite); a vitest parity test guards drift.
 - Lock card text changed from "free on every previous-year question" → "free on every question here" (shared by both archives).
+
+## Indexing gaps closed (2026-11-30)
+- User asked to index "the whole application". Decided (user picked): login-gated routes can't rank (Google sees the login screen) and app.tnpscmentors.in is a duplicate of tnpscmentors.in, so only PUBLIC pages are indexed; tnpscmentors.in is the one indexable host.
+- www.tnpscmentors.in 301s to the apex (live conf edited on-box; backup /root/tnpsc.conf.bak-20261130-190115-www-index). Repo deploy/nginx-tnpsc.conf still holds someone's uncommitted WIP with the same intent — not committed by us.
+- app host: X-Robots-Tag noindex, follow; NO Disallow robots (a disallowed URL can't show its noindex).
+- Sitemap: only offers on sale. Group 1 offer pages excluded while group1_archived=true; add them back if Group 1 reopens.
+- Open: submit sitemaps in Search Console (user's Google account). Bigger lever if wanted later: public, logged-out catalogue pages for Test Arena/PYQ/practice (needs a plan).
+
