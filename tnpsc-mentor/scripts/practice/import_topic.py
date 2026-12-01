@@ -2,7 +2,7 @@
 
     python scripts/practice/import_topic.py --slug ambedkar \
         --quiz "AMBEDKAR PART 1 - 10 QUESTIONS.docx" --notes "TNPSCMentors-Ambedkar-part 1.pdf" \
-        --title "Dr. B. R. Ambedkar - Part 1" --title-ta "டாக்டர் பி. ஆர். அம்பேத்கர் - பகுதி 1"
+        --title "Dr. B. R. Ambedkar - Part 1" --title-ta "டாக்டர் பி.ஆர். அம்பேத்கர் பகுதி 1"
 
 Writes (then run `node scripts/practice/build.mjs`):
   server/content/practice/<slug>.json   questions + answers  (served only to signed-in users)
