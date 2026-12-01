@@ -132,6 +132,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .pq-verdict.bad{color:#C0392B}
 .pq-score{background:var(--card);border:2px solid var(--brand);border-radius:var(--r-card);padding:18px;margin:0 0 16px;text-align:center}
 .pq-score b{display:block;font-size:34px;color:var(--brand);font-family:'Plus Jakarta Sans',sans-serif}
+.pq-saved{margin:8px 0 0;font-size:13px;color:var(--ink2)}
 .pq-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 20px}
 .pq-slides{display:grid;gap:14px;margin:18px 0}
 .pq-slides img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
@@ -176,7 +177,9 @@ function stem(lines,lang){var d=el('div','pq-stem '+(lang==='ta'?'l-ta tamil':'l
       l.split(/\t+/).forEach(function(c){if(c.trim())tr.appendChild(el('td',null,c.trim()));});tb.appendChild(tr);}
     else{tb=null;d.appendChild(el('p',null,l));}});
   return d;}
+var STARTED=Date.now();
 function render(t){
+  STARTED=Date.now();
   var qs=t.questions,form=el('form');form.noValidate=true;
   qs.forEach(function(q){
     var fs=el('fieldset','pq-q');fs.id='q'+q.n;
@@ -212,7 +215,22 @@ function grade(form,qs,acts){
   s.appendChild(pair('span','Your score','உங்கள் மதிப்பெண்'));box.insertBefore(s,box.firstChild);
   acts.textContent='';var again=el('button','btn btn-ghost btn-lg');again.type='button';
   again.appendChild(pair('span','Take it again','மீண்டும் எழுது'));again.onclick=function(){box.textContent='';render({questions:qs});window.scrollTo(0,box.offsetTop-80);};
-  acts.appendChild(again);s.scrollIntoView({behavior:'smooth',block:'center'});}
+  acts.appendChild(again);s.scrollIntoView({behavior:'smooth',block:'center'});
+  save(form,qs,s);}
+// Records the attempt in the app (history, Insights, streak). The token is from page load, so a 401 after a long sitting gets one fresh token and a retry.
+function save(form,qs,s){
+  var answers={};qs.forEach(function(q){var p=form.querySelector('input[name=q'+q.n+']:checked');if(p)answers[q.n]=p.value;});
+  if(!Object.keys(answers).length)return;
+  var body=JSON.stringify({answers:answers,time_taken_seconds:Math.round((Date.now()-STARTED)/1000)});
+  var note=el('p','pq-saved');s.appendChild(note);
+  function post(){return fetch(API+'/api/practice/'+SLUG+'/submit',{method:'POST',
+    headers:{'Content-Type':'application/json',Authorization:'Bearer '+TOKEN},body:body});}
+  post().then(function(r){if(r.status!==401)return r;
+      return fetch(API+'/api/auth/refresh',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:'{}'})
+        .then(function(x){return x.ok?x.json():null;}).then(function(x){if(!x||!x.access_token)return r;TOKEN=x.access_token;return post();});})
+   .then(function(r){note.appendChild(r.ok?pair('span','Saved to your TNPSC Mentors progress','உங்கள் TNPSC Mentors முன்னேற்றத்தில் சேமிக்கப்பட்டது')
+      :pair('span','Could not save this attempt to your progress','இந்த முயற்சியை உங்கள் முன்னேற்றத்தில் சேமிக்க முடியவில்லை'));})
+   .catch(function(){note.appendChild(pair('span','Could not save this attempt to your progress','இந்த முயற்சியை உங்கள் முன்னேற்றத்தில் சேமிக்க முடியவில்லை'));});}
 })(s.access_token);})
  .catch(signedOut);
 })();</script>

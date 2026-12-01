@@ -170,3 +170,8 @@ Not covered by automated tests: the unlock endpoint's DB path (route handlers ha
 - Browser (serve.mjs): the explanation and why-list show; EN mode hides Tamil, TA mode hides English, both shows both; 0 long dashes in the explanation block.
 - CA test.mjs 9/9 (shared chrome).
 
+
+## practice-pages: attempts saved (2026-12-01)
+- server vitest 80/80 (new: gradePractice scores right/wrong/unanswered; ignores padded, invalid, non-object answers). tsc clean.
+- Page scripts parse (5). Prod insert of the exact row dry-run in a rolled-back transaction: OK.
+- Local DB env is dead (Cloud), so the end-to-end save was checked live after deploy.

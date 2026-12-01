@@ -13,11 +13,13 @@ Login (free account) is required to attempt the quiz and to download (user, 2026
 - The page gets a session the same way as the archive's explanation unlock: `POST /api/auth/refresh` with the cookie, then Bearer.
 - After login, `?from=/practicemcq-<slug>` lands in the SPA; `StaticPageFallback` in App.tsx hands the path back to nginx.
 - Quiz: answer, Submit (a second press is needed if any are unanswered), then score + right/wrong + explanation; Take it again.
+- Attempts count in the app (2026-12-01): `POST /api/practice/:slug/submit` grades server-side from the topic JSON (`gradePractice`) and inserts a completed `test_sessions` row (category `practice`, subject = topic title) + `increment_activity` + first-test bonus, like the CA daily drill. No `test_answers` (they key on `questions.id`). Shows in Insights totals/trend and the streak. Free: no credit charge.
 
 ## Edge cases
 - Signed out / refresh fails -> login gate (also the no-JS view).
 - API error -> a bilingual "could not load" message.
 - Bad slug -> null path, 404. No path traversal (tested).
+- Submit: padded/invalid answers ignored (tested); none answered -> 400, nothing recorded; token expired during a long sitting -> one refresh + retry; save failure shows a bilingual note, the score still shows.
 
 ## Acceptance
 - Questions are absent from the public HTML (the build throws if an explanation leaks).
