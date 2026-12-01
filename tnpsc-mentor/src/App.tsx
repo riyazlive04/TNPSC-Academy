@@ -495,8 +495,9 @@ function AnimatedRoutes() {
       {/* Same for the public current-affairs archive (scripts/ca-archive). */}
       <Route path="/current-affairs/*" element={<LeaveToStaticSite />} />
 
-      {/* Fallback */}
-      <Route path="*" element={<NotFound />} />
+      {/* Fallback. The public practice pages (/practicemcq-<topic>, /notespdf-<topic>,
+          scripts/practice) are static files too, reached here after sign-in via ?from=. */}
+      <Route path="*" element={<StaticPageFallback />} />
     </Routes>
   )
 }
@@ -649,6 +650,12 @@ function LeaveToStaticSite() {
   }, [bounced, target])
 
   return bounced ? <NotFound /> : null
+}
+
+const STATIC_PAGE = /^\/(?:practicemcq|notespdf)-[a-z0-9]+(?:-[a-z0-9]+)*\/?$/
+
+function StaticPageFallback() {
+  return STATIC_PAGE.test(useLocation().pathname) ? <LeaveToStaticSite /> : <NotFound />
 }
 
 function NotFound() {

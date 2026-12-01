@@ -156,3 +156,11 @@ Not covered by automated tests: the unlock endpoint's DB path (route handlers ha
 - Local browser (`serve.mjs`, which now emulates SSI): 11 cards, arrows scroll the track, Log in -> /app in the header and hero, the SSI marker is fully replaced. At 390px: no horizontal page scroll, header Log in visible.
 - vitest 231/231; tsc clean.
 
+## practice-pages + seo-auth-links (2026-12-01)
+- server vitest 78/78, including the new practice.test.ts (topicFile: existing slug resolves; traversal, bad slugs, non-strings -> null). App vitest 231/231; tsc clean (app + server).
+- Local browser (Vite dev, mocked session/API):
+  - Signed out: the gate shows and no question text is in the page.
+  - Signed in: 10 questions, 4 match tables. Answering 7 right, 2 wrong and 1 blank warns about the blank, then scores 7/10 with 10 explanations, inputs locked.
+  - Notes page: Download is hidden until signed in, then fetches with Bearer and saves TNPSCMentors-ambedkar-notes.pdf.
+- qbank rebuild: no `?from=` in any question page; verify: no problems. CA test.mjs 9/9.
+

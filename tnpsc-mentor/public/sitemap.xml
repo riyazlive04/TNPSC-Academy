@@ -135,6 +135,20 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <!-- Practice topics (scripts/practice): quiz + notes page per topic. The pages
+       are public; the questions and the PDF load only after a free sign-in. -->
+  <url>
+    <loc>https://tnpscmentors.in/practicemcq-ambedkar</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tnpscmentors.in/notespdf-ambedkar</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
   <url>
     <loc>https://tnpscmentors.in/privacy</loc>
     <lastmod>2026-07-18</lastmod>

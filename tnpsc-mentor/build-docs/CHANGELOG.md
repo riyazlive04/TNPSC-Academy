@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-01
+- feat(practice-pages): /practicemcq-ambedkar quiz + /notespdf-ambedkar notes, login-gated through /api/practice (questions and PDF never in the public HTML); importer + page builder for future topics.
+- fix(seo-auth-links): archive login/register links are bare (?from= added on click), so Google no longer sees ~2,200 unique /login?from= and /register?from= URLs; robots.txt now allows /login and /register so the nginx noindex header can drop the indexed ones. Long dashes removed from the shared page chrome.
 - feat(home-ca-carousel): home page `/` gets a current-affairs carousel (latest 10 public days, SSI-included from the CA build's `_home-strip.html`); "Log in" (-> /app) in every static page header + hub hero; web app logo -> `/`; `rebuild.sh --if-changed` + 10-min root cron so approved CA days go live on their own.
 
 ## 2026-11-30

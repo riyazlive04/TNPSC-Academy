@@ -11,8 +11,10 @@ Allow: /
 # front door: it holds no content of its own, it only sends you to /test-arena
 # or /login (AppEntry in src/App.tsx).
 Disallow: /app
-Disallow: /login
-Disallow: /register
+# /login and /register are NOT disallowed: nginx answers them with
+# "X-Robots-Tag: noindex", and Google has to fetch them to see it. While they were
+# disallowed, ~1,250 /login?from=… and /register?from=… URLs sat in the index as
+# "Indexed, though blocked by robots.txt" (Search Console, 2026-12-01).
 Disallow: /forgot-password
 Disallow: /test-arena
 Disallow: /profile

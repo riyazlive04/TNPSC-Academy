@@ -42,9 +42,15 @@ export const APP_LOGIN = `${ORIGIN}/login`
 export const APP_ENTRY = `${ORIGIN}/app`
 /** Where nginx SSI-includes the current-affairs strip (scripts/ca-archive writes it). */
 export const CA_STRIP_SSI = '<!--# include virtual="/current-affairs/_home-strip.html" -->'
-/** The same, told where to return once the account exists. */
-export const authUrl = (base, backTo) =>
-  backTo ? `${base}?from=${encodeURIComponent(backTo)}` : base
+/**
+ * Pages link to APP_LOGIN / APP_REGISTER bare; AUTH_FROM_SCRIPT adds ?from=<this page>
+ * at click time. Baking ?from= into every page's href gave Google ~2,200 unique
+ * login/register URLs (Search Console, 2026-12-01) to crawl and index.
+ */
+export const AUTH_FROM_SCRIPT = `<script>(function(){var L=${JSON.stringify(APP_LOGIN)},R=${JSON.stringify(APP_REGISTER)};
+function f(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||location.pathname==='/')return;
+var h=a.getAttribute('href');if(h===L||h===R)a.setAttribute('href',h+'?from='+encodeURIComponent(location.pathname));}
+['click','auxclick','contextmenu'].forEach(function(t){document.addEventListener(t,f);});})();<\/script>`
 
 /** The Play listing. Kept byte-for-byte in step with src/lib/playStore.ts. */
 export const PLAY_STORE_URL =
@@ -997,8 +1003,8 @@ const INSTALL_BAR = `<div class="installbar" id="installbar" hidden>
 <div class="txt">
 <b>${one('Get the TNPSC Mentors app', 'TNPSC Mentors செயலியைப் பெறுங்கள்')}</b>
 <span>${one(
-  'Practise these questions as timed tests — free on Google Play.',
-  'இந்த வினாக்களைத் தேர்வாகப் பரிட்சை செய்யுங்கள் — Google Play-இல் இலவசம்.',
+  'Practise these questions as timed tests, free on Google Play.',
+  'இந்த வினாக்களைத் தேர்வாகப் பரிட்சை செய்யுங்கள், Google Play-இல் இலவசம்.',
 )}</span>
 </div>
 <a class="btn btn-brand" href="${PLAY_STORE_URL}" target="_blank" rel="noopener"
@@ -1131,7 +1137,7 @@ const FEATURES = [
   {
     icon: '📋',
     en: ['Previous Year Questions', 'Group 1, 2 & 4 papers, with an explanation for every answer.'],
-    ta: ['முந்தைய ஆண்டு வினாக்கள்', 'குரூப் 1, 2 & 4 — ஒவ்வொரு விடைக்கும் விளக்கத்துடன்.'],
+    ta: ['முந்தைய ஆண்டு வினாக்கள்', 'குரூப் 1, 2 & 4: ஒவ்வொரு விடைக்கும் விளக்கத்துடன்.'],
   },
   {
     icon: '📰',
@@ -1183,7 +1189,7 @@ function footer(note = PYQ_NOTE) {
 <span class="nm">TNPSC <b>Mentors</b></span></div>
 <p>${both(
     'TNPSC Group 1, Group 2 / 2A and Group 4 preparation, in Tamil and English.',
-    'TNPSC குரூப் 1, குரூப் 2 / 2A, குரூப் 4 தேர்வுப் பயிற்சி — தமிழிலும் ஆங்கிலத்திலும்.',
+    'TNPSC குரூப் 1, குரூப் 2 / 2A, குரூப் 4 தேர்வுப் பயிற்சி, தமிழிலும் ஆங்கிலத்திலும்.',
   )}</p>
 </div>
 <div class="foot-follow">
@@ -1279,7 +1285,7 @@ ${o.prev ? `<link rel="prev" href="${esc(ORIGIN + o.prev)}">\n` : ''}${o.next ? 
 <meta property="og:image" content="${ORIGIN}${BASE}/social.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(o.ogAlt ?? `${BRAND} — TNPSC previous year questions with answers`)}">
+<meta property="og:image:alt" content="${esc(o.ogAlt ?? `${BRAND}: TNPSC previous year questions with answers`)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#6E4FE8">
 <link rel="icon" type="image/png" href="${BASE}/logo-mark.png">
@@ -1338,10 +1344,11 @@ ${LANG_PROMPT}
 <a class="btn btn-brand" href="${esc(APP_REGISTER)}">${one('Free account', 'இலவசக் கணக்கு')}</a>
 </div>
 <a class="btn btn-brand btn-lg deskcta" href="${esc(APP_REGISTER)}">${one(
-    'Unlock all explanations — free',
-    'எல்லா விளக்கங்களும் — இலவசம்',
+    'Unlock all explanations for free',
+    'எல்லா விளக்கங்களும் இலவசம்',
   )}</a>
 ${INSTALL_SCRIPT}
+${AUTH_FROM_SCRIPT}
 ${o.body.includes('id="exp-locked"') ? UNLOCK_SCRIPT : ''}
 </body>
 </html>
@@ -1820,14 +1827,14 @@ ${holdsProse ? '<div class="blurred" aria-hidden="true"><span></span><span></spa
 <ul>
 ${perks.map((p) => `<li>${en(p[0])}${ta(p[1])}</li>`).join('')}
 </ul>
-<a class="btn btn-brand btn-lg" href="${esc(authUrl(APP_REGISTER, q._path))}">${one(
+<a class="btn btn-brand btn-lg" href="${esc(APP_REGISTER)}">${one(
     'Create a free account',
     'இலவசக் கணக்கு தொடங்குங்க',
   )}</a>
 <p class="alt">${en(
-    `Already have an account? <a href="${esc(authUrl(APP_LOGIN, q._path))}">Log in</a> — explanations are free on every question here.`,
+    `Already have an account? <a href="${esc(APP_LOGIN)}">Log in</a> — explanations are free on every question here.`,
   )}${ta(
-    `ஏற்கனவே கணக்கு உள்ளதா? <a href="${esc(authUrl(APP_LOGIN, q._path))}">உள்நுழையுங்க</a> — இங்குள்ள எல்லா வினாக்களுக்கும் விளக்கம் இலவசம்.`,
+    `ஏற்கனவே கணக்கு உள்ளதா? <a href="${esc(APP_LOGIN)}">உள்நுழையுங்க</a> — இங்குள்ள எல்லா வினாக்களுக்கும் விளக்கம் இலவசம்.`,
   )}</p>
 </div>
 </section>`

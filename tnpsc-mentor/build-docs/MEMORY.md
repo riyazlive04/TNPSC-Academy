@@ -46,3 +46,12 @@ Long-form history lives in Claude memory + `docs/`. This file records decisions 
 - "Log in" -> `/app`: signed in -> /test-arena, otherwise -> /login (`/login` itself has no signed-in redirect).
 - CA rebuild is automatic: root cron `*/10` runs `rebuild.sh --if-changed` (md5 of the export vs `server/_ca/.built.md5`, plus a flock). This reverses the 2026-11-18 "manual rebuild" choice; the user asked for it 2026-12-01. Superadmin approval is still the publication gate.
 
+## Practice pages + Search Console findings (2026-12-01)
+- Practice topics are static pages plus a login-gated API (see features/practice-pages.md). The user wants login to attempt or download.
+- No long dashes (— or –) on these pages; the user asked for this on 2026-12-01. The importer normalises them.
+- Search Console 2026-12-01: 9.16K not indexed.
+  - 2,203 were /login?from= and /register?from= links. Fixed: bare links, robots.txt allows them, nginx sends noindex.
+  - 489 www alternates: fixed by the 2026-11-30 www 301.
+  - 3,999 "crawled, not indexed" are thin question pages (the explanation is gated), so that needs a content decision.
+  - 3,712 "discovered" are mostly the new CA pages and need time.
+
