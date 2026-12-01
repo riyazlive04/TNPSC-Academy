@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-01
+- feat(home-ca-carousel): home page `/` gets a current-affairs carousel (latest 10 public days, SSI-included from the CA build's `_home-strip.html`); "Log in" (-> /app) in every static page header + hub hero; web app logo -> `/`; `rebuild.sh --if-changed` + 10-min root cron so approved CA days go live on their own.
+
 ## 2026-11-30
 - feat(seo-index-gaps): sitemap adds the Target Group 2 English/Tamil offer pages (Group 1 left out: retired); their slash aliases now carry a static canonical to the dash URL. Live nginx (on-box): www -> apex 301 on :80 and :443, `X-Robots-Tag: noindex, follow` on app.tnpscmentors.in.
 

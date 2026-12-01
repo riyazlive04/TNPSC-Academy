@@ -38,6 +38,10 @@ export const BRAND = 'TNPSC Mentors'
 // round trip can come back to.
 export const APP_REGISTER = `${ORIGIN}/register`
 export const APP_LOGIN = `${ORIGIN}/login`
+/** "Log in" in the chrome: /app sends a signed-in visitor to the app, anyone else to /login. */
+export const APP_ENTRY = `${ORIGIN}/app`
+/** Where nginx SSI-includes the current-affairs strip (scripts/ca-archive writes it). */
+export const CA_STRIP_SSI = '<!--# include virtual="/current-affairs/_home-strip.html" -->'
 /** The same, told where to return once the account exists. */
 export const authUrl = (base, backTo) =>
   backTo ? `${base}?from=${encodeURIComponent(backTo)}` : base
@@ -414,7 +418,8 @@ html.lang-asking{overflow:hidden}
 .mainnav a:hover{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
 .head-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .head-actions .btn{padding:9px 15px;font-size:13.5px}
-@media (max-width:639px){.head-actions .btn{display:none}}
+@media (max-width:639px){.head-actions .btn:not(.login){display:none}}
+.head-actions .login{padding:9px 13px}
 
 /* ── Breadcrumbs ─────────────────────────────────────────────────────────── */
 /* Pills, not a slash-separated line: they survive a long question title on a
@@ -471,6 +476,29 @@ html.lang-asking{overflow:hidden}
   font-weight:800;color:var(--brand);letter-spacing:-.01em}
 
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}
+
+/* ── Current-affairs strip on the home page (scripts/ca-archive _home-strip.html) ── */
+.ca-strip{margin:8px 0 0}
+.ca-strip-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ca-strip-nav{display:none;gap:6px}
+@media (hover:hover){.ca-strip-nav{display:flex}}
+.ca-strip-nav button{width:36px;height:36px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.ca-strip-nav button:hover{border-color:var(--brand);color:var(--brand)}
+.ca-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;list-style:none;
+  margin:0;padding:4px 2px 12px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.ca-track>li{flex:0 0 min(78vw,260px);scroll-snap-align:start;display:flex}
+.ca-card{flex:1;display:flex;flex-direction:column;gap:6px;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--r-tile);padding:14px 16px;color:var(--ink);
+  box-shadow:var(--shadow-pill)}
+.ca-card:hover{border-color:rgb(110 79 232 / .4);text-decoration:none}
+.ca-date{font-family:'Plus Jakarta Sans','Anek Tamil',sans-serif;font-weight:800;font-size:16px;color:var(--brand-dark)}
+.ca-count{font-size:12.5px;color:var(--ink2)}
+.ca-heads{margin:4px 0 0;padding-left:18px;font-size:13.5px;line-height:1.45;flex:1}
+.ca-heads li{margin:0 0 5px}
+.ca-go{font-weight:700;font-size:13.5px;color:var(--brand)}
+.ca-all{align-items:center;justify-content:center;text-align:center;font-weight:700;color:var(--brand);
+  background:var(--brand-soft)}
 
 /* ── Scroll reveal, the counterpart of Landing/Reveal.tsx ─────────────────────
    Progressive enhancement: where view() timelines are unsupported the sections
@@ -1279,6 +1307,7 @@ ${INSTALL_BAR}
 </nav>
 <div class="head-actions">
 ${LANG_SWITCH}
+<a class="btn btn-ghost login" href="${esc(APP_ENTRY)}">${one('Log in', 'உள்நுழை')}</a>
 <a class="btn btn-brand" href="${esc(APP_REGISTER)}">${one('Free account', 'இலவசக் கணக்கு')}</a>
 </div>
 </div></header>

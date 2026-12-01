@@ -40,3 +40,9 @@ Long-form history lives in Claude memory + `docs/`. This file records decisions 
 - Sitemap: only offers on sale. Group 1 offer pages excluded while group1_archived=true; add them back if Group 1 reopens.
 - Open: submit sitemaps in Search Console (user's Google account). Bigger lever if wanted later: public, logged-out catalogue pages for Test Arena/PYQ/practice (needs a plan).
 
+## Home CA carousel + auto rebuild (2026-12-01)
+- `/` stays the question-archive hub (keeps its ranking). The CA carousel is an nginx SSI include of `/current-affairs/_home-strip.html`, so a CA rebuild refreshes the home page without rebuilding the 5,573-page question archive. The fragment location is `internal`.
+- Cards are text only (date, counts, 3 headlines). The app's day thumbnails are newspaper images, so they are not published openly.
+- "Log in" -> `/app`: signed in -> /test-arena, otherwise -> /login (`/login` itself has no signed-in redirect).
+- CA rebuild is automatic: root cron `*/10` runs `rebuild.sh --if-changed` (md5 of the export vs `server/_ca/.built.md5`, plus a flock). This reverses the 2026-11-18 "manual rebuild" choice; the user asked for it 2026-12-01. Superadmin approval is still the publication gate.
+

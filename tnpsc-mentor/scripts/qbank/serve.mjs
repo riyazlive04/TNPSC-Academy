@@ -18,11 +18,11 @@
 // questions/index.html and 301s /questions/ to it, and this server does the
 // same, so a hub link that only works on one of the two shows up here.
 
-import { createReadStream, existsSync, statSync } from 'node:fs'
+import { createReadStream, existsSync, statSync, readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { resolve, dirname, join, extname, normalize } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { BASE, HUB_PATH, CA_PATH } from './render.mjs'
+import { BASE, HUB_PATH, CA_PATH, CA_STRIP_SSI } from './render.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const argv = process.argv.slice(2)
@@ -76,6 +76,11 @@ const server = createServer((req, res) => {
   // which would look like a broken archive link when it is not one. The root is
   // the exception: it is the hub, served from questions/index.html.
   const inCa = hasCa && url.startsWith(`${CA_BASE}/`)
+  // nginx marks the strip fragment `internal`: SSI may include it, a browser may not fetch it.
+  if (url === `${CA_BASE}/_home-strip.html`) {
+    res.writeHead(404).end('internal')
+    return
+  }
   if (url !== HUB_PATH && !url.startsWith(`${BASE}/`) && !inCa) {
     res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' })
     res.end(
@@ -117,6 +122,14 @@ React app's <code>/index.html</code> here, so this would render the SPA's not-fo
   }
 
   served++
+  // nginx `ssi on` for `location = /`: splice the current-affairs strip into the hub.
+  // ssi_silent_errors: a missing fragment renders as nothing.
+  if (url === HUB_PATH) {
+    const strip = join(CA_OUT, '_home-strip.html')
+    const html = readFileSync(hit, 'utf8').replace(CA_STRIP_SSI, isFile(strip) ? readFileSync(strip, 'utf8') : '')
+    res.writeHead(200, { 'Content-Type': TYPES['.html'], 'Cache-Control': 'no-store' }).end(html)
+    return
+  }
   res.writeHead(200, {
     'Content-Type': TYPES[extname(hit).toLowerCase()] ?? 'application/octet-stream',
     'Cache-Control': 'no-store',

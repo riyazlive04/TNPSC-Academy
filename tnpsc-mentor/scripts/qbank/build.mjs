@@ -41,6 +41,8 @@ import {
   questionCard, answerSection, explanationSection, questionFaq, miniQuestion,
   repeatNotice, toc,
   APP_REGISTER,
+  APP_ENTRY,
+  CA_STRIP_SSI,
 } from './render.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
@@ -839,8 +841,10 @@ writePage(
 <div class="hero-cta">
 <a class="btn btn-brand btn-lg" href="#papers">${one('Browse the papers', 'வினாத்தாள்களைப் பாருங்க')}</a>
 <a class="btn btn-ghost btn-lg" href="${esc(APP_REGISTER)}">${one('Create a free account', 'இலவசக் கணக்கு தொடங்குங்க')}</a>
+<a class="btn btn-ghost btn-lg" href="${esc(APP_ENTRY)}">${one('Log in', 'உள்நுழை')}</a>
 </div>
 </section>
+${CA_STRIP_SSI}
 <h2 class="sec reveal" id="papers">${both('Choose your exam', 'உங்கள் தேர்வைத் தேர்ந்தெடுங்க')}</h2>
 <p class="sub">${both(
       'Each paper opens question by question, with the answer on every one.',

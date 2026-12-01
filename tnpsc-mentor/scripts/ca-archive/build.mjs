@@ -712,6 +712,44 @@ writePage(
   latest?.date ?? today,
 )
 
+// ─── Home-page strip ─────────────────────────────────────────────────────────
+// A fragment, not a page: nginx SSI-includes it into the home page ("/", the
+// question-archive hub), so each CA rebuild refreshes the home page without
+// rebuilding the 5,573-page question archive. Its CSS lives in render.mjs (the
+// hub's stylesheet). Text only, on purpose: the app's day thumbnails are
+// newspaper images, not ours to publish openly.
+const STRIP_DAYS = 10
+const headlines = (d) => d.items.filter((it) => !isSectionEcho(it.title, it.topic)).slice(0, 3)
+const strip = dayList.length
+  ? `<section class="ca-strip" id="ca-strip" aria-labelledby="ca-strip-h">
+<div class="ca-strip-head">
+<h2 class="sec" id="ca-strip-h">${one('Daily current affairs', 'தினசரி நடப்பு நிகழ்வுகள்')}</h2>
+<span class="ca-strip-nav"><button type="button" data-dir="-1" aria-label="Previous days">‹</button><button type="button" data-dir="1" aria-label="More days">›</button></span>
+</div>
+<ul class="ca-track">${dayList
+      .slice(0, STRIP_DAYS)
+      .map(
+        (d) => `<li><a class="ca-card" href="${esc(dayPath(d.date))}">
+<span class="ca-date">${one(dayLabel(d.date), dayLabel(d.date, 'ta'))}</span>
+<span class="ca-count">${d.items.length ? `<b>${d.items.length}</b> ${one('notes', 'குறிப்புகள்')}` : ''}${
+          d.questions.length ? ` · <b>${d.questions.length}</b> ${one('questions', 'வினாக்கள்')}` : ''
+        }</span>
+<ul class="ca-heads">${headlines(d)
+          .map((it) => `<li>${en(inline(it.title))}${plain(it.title_ta) ? ta(inline(it.title_ta)) : ''}</li>`)
+          .join('')}</ul>
+<span class="ca-go">${one('Read', 'படிக்க')} →</span>
+</a></li>`,
+      )
+      .join('')}
+<li><a class="ca-card ca-all" href="${CA}/">${one('All current affairs', 'அனைத்து நடப்பு நிகழ்வுகள்')} →</a></li></ul>
+<script>(function(){var s=document.getElementById('ca-strip'),t=s&&s.querySelector('.ca-track');if(!t)return;
+s.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-dir]');if(!b)return;
+t.scrollBy({left:+b.getAttribute('data-dir')*t.clientWidth*0.8,behavior:'smooth'})})})();</script>
+</section>`
+  : ''
+writeFileSync(join(OUT, '_home-strip.html'), strip)
+filesWritten++
+
 // ─── Stylesheet, sitemap, report ─────────────────────────────────────────────
 
 const CA_CSS = `

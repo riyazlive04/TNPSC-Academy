@@ -20,6 +20,11 @@ const rows = readFileSync(SRC, 'utf8').split('\n').filter((l) => l.trim()).map((
 const pubMag = new Set(rows.filter((r) => r.k === 'pub' && r.type === 'magazine').map((r) => r.date))
 const pubDq = new Set(rows.filter((r) => r.k === 'pub' && r.type === 'daily_q').map((r) => r.date))
 
+// ─── Home-page strip: every link must be a page this build ships ───────────
+const STRIP = join(OUT, '_home-strip.html')
+if (!existsSync(STRIP)) problems.push('no _home-strip.html')
+const stripLinks = existsSync(STRIP) ? [...readFileSync(STRIP, 'utf8').matchAll(/href="([^"]+)"/g)].map((m) => m[1]) : []
+
 // ─── Walk the tree ───────────────────────────────────────────────────────────
 const pages = new Map() // path -> html
 ;(function walk(dir) {
@@ -33,6 +38,8 @@ const pages = new Map() // path -> html
   }
 })(OUT)
 if (!pages.has(`${CA}/`)) problems.push('no hub page')
+
+for (const href of stripLinks) if (!pages.has(href)) problems.push(`home strip links to ${href}, which was not built`)
 
 // ─── Publication gate ────────────────────────────────────────────────────────
 for (const path of pages.keys()) {

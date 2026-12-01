@@ -215,16 +215,25 @@ export default function AppLayout({ children, bare = false }: AppLayoutProps) {
       {!bare && (
         <header className="pt-safe sticky top-0 z-30 border-b border-line bg-card web:bg-card/95 web:backdrop-blur">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 web:sm:px-6">
-            <Link
-              to="/test-arena"
-              aria-label="TNPSC Mentors"
-              className="flex flex-shrink-0 items-center gap-2.5 transition hover:opacity-80"
-            >
-              <img src="/logo-mark.png" alt="" className="h-9 w-9 flex-shrink-0 object-contain" />
-              <span className="font-heading text-base font-semibold tracking-tight text-ink web:font-extrabold">
-                TNPSC <span className="text-brand">Mentors</span>
-              </span>
-            </Link>
+            {(() => {
+              const brand = (
+                <>
+                  <img src="/logo-mark.png" alt="" className="h-9 w-9 flex-shrink-0 object-contain" />
+                  <span className="font-heading text-base font-semibold tracking-tight text-ink web:font-extrabold">
+                    TNPSC <span className="text-brand">Mentors</span>
+                  </span>
+                </>
+              )
+              const cls = 'flex flex-shrink-0 items-center gap-2.5 transition hover:opacity-80'
+              // Web: the website home. A full load, not <Link>: on the apex "/" is the
+              // static archive home nginx serves, which the router can't render
+              // (on app.tnpscmentors.in "/" is AppEntry, i.e. back into the app).
+              return IS_WEB ? (
+                <a href="/" aria-label="TNPSC Mentors home" className={cls}>{brand}</a>
+              ) : (
+                <Link to="/test-arena" aria-label="TNPSC Mentors" className={cls}>{brand}</Link>
+              )
+            })()}
 
             {/* Desktop primary nav - replaces the bottom tab bar on large screens. */}
             {/* Web: one-line short labels; a narrow desktop in Tamil scrolls the nav sideways instead of wrapping it. */}

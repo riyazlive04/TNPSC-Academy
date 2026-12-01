@@ -125,6 +125,18 @@ test('AC6 pages use their own stylesheet and keep the shared chrome', () => {
   assert.ok(existsSync(join(a.out, 'archive.css')))
 })
 
+test('home strip (home-ca-carousel.md): published days only, newest first, every link a built page', () => {
+  const strip = readFileSync(join(a.out, '_home-strip.html'), 'utf8')
+  const days = [...strip.matchAll(/href="\/current-affairs\/(\d{4}-\d{2}-\d{2})\/"/g)].map((m) => m[1])
+  assert.ok(days.length > 0 && days.length <= 10)
+  assert.deepEqual(days, [...days].sort().reverse())
+  for (const d of days) assert.ok(existsSync(join(a.out, d, 'index.html')), `${d} has no page`)
+  assert.ok(!days.includes('2026-11-04') && !strip.includes('Unpublished headline'))
+  assert.ok(strip.includes('href="/current-affairs/"'))
+  const b = build('strip-b', { publishNov4: true })
+  assert.match(readFileSync(join(b.out, '_home-strip.html'), 'utf8'), /href="\/current-affairs\/2026-11-04\/"/)
+})
+
 let failed = 0
 for (const [name, fn] of tests) {
   try {

@@ -149,3 +149,10 @@ Not covered by automated tests: the unlock endpoint's DB path (route handlers ha
 - vitest 231/231 (PowerShell), `tsc` clean, `vite build` ok; dist sitemap parses (26 URLs); dist/target-group-2/english + dist/target-group-2-tamil carry the static canonical.
 - Live: https/http www -> 301 apex with path kept; apex pages 200; app host + /api/health send X-Robots-Tag noindex, follow; nginx -t ok.
 
+## home-ca-carousel (2026-12-01)
+- `scripts/ca-archive/test.mjs`: 9/9, with the new "home strip" test covering published days only, newest first, links resolve, and an approved day appearing.
+- `verify.mjs`: a new check that every strip link is a built page. Real data (fresh prod export) gives no problems.
+- `scripts/qbank` build + verify on local data: no problems.
+- Local browser (`serve.mjs`, which now emulates SSI): 11 cards, arrows scroll the track, Log in -> /app in the header and hero, the SSI marker is fully replaced. At 390px: no horizontal page scroll, header Log in visible.
+- vitest 231/231; tsc clean.
+
