@@ -155,7 +155,8 @@ const strip = (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '')
 if (!SRC) {
   console.log('No source export found, so the explanation-leak check was skipped.')
 } else {
-  const blob = htmlFiles.map((f) => strip(readFileSync(f, 'utf8'))).join('|')
+  // Entities out first: "&#39;" would otherwise leave a stray "39" in the stripped text.
+  const blob = htmlFiles.map((f) => strip(readFileSync(f, 'utf8').replace(/&#?\w+;/g, ' '))).join('|')
   const secrets = []
   for (const line of readFileSync(SRC, 'utf8').split('\n')) {
     if (!line.trim()) continue
@@ -186,12 +187,15 @@ if (!SRC) {
     for (const { text: t, gated } of texts) {
       const flat = strip(t)
       if (flat.length < 120) continue
-      // Where the renderer's giveaway ends, in stripped coordinates. `gated`
-      // is false for why_wrong, none of which is ever published, so those probe
-      // from the start as before.
+      // Since 2026-12-01 explanations (and why_wrong) are PUBLIC on question
+      // pages (Search Console: thin, gated pages were dropped from the index),
+      // so this now checks the opposite: the text past the excerpt IS on the
+      // page. Only for questions whose stem made it into the build.
+      // Formulas render through KaTeX, whose markup no longer strips back to the source text.
+      if (/\\\(|\\\[|\$/.test(String(t ?? ''))) continue
+      const stemProbe = strip(q.question_text || q.question_text_ta).slice(0, 60)
+      if (stemProbe.length < 30 || !blob.includes(stemProbe)) continue
       const given = gated ? strip(excerpt(t).text).length : 0
-      // Nothing left behind the gate: an explanation short enough to go out
-      // whole has no secret, and probing it would report its own excerpt.
       if (flat.length - given < 60) continue
       for (let at = given; at + 60 <= flat.length; at += 20) {
         const probe = flat.slice(at, at + 60)
@@ -203,15 +207,17 @@ if (!SRC) {
   }
   const STEP = Math.max(1, Math.floor(secrets.length / 400))
   let probed = 0
+  const missed = []
   for (let k = 0; k < secrets.length; k += STEP) {
     probed++
-    if (blob.includes(secrets[k].probe)) {
-      problems.push(
-        `row ${secrets[k].id}: explanation text from PAST the published excerpt is in the HTML`,
-      )
-    }
+    if (!blob.includes(secrets[k].probe)) missed.push(secrets[k].id)
   }
-  console.log(`explanation-gate check: ${probed} of ${secrets.length} explanations probed`)
+  // A few misses are rendering, not absence: prose() turns "(1) …" lines into list items and
+  // drops the marker. Re-gating the explanations would miss nearly every probe.
+  if (missed.length > probed * 0.1) {
+    for (const id of missed) problems.push(`row ${id}: the explanation is missing from its page`)
+  }
+  console.log(`explanation-published check: ${probed} of ${secrets.length} probed, ${missed.length} not matched verbatim`)
 }
 
 const mb = (bytes / 1024 / 1024).toFixed(1)

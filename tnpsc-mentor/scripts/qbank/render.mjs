@@ -1343,10 +1343,9 @@ ${LANG_PROMPT}
   )}</a>
 <a class="btn btn-brand" href="${esc(APP_REGISTER)}">${one('Free account', 'இலவசக் கணக்கு')}</a>
 </div>
-<a class="btn btn-brand btn-lg deskcta" href="${esc(APP_REGISTER)}">${one(
-    'Unlock all explanations for free',
-    'எல்லா விளக்கங்களும் இலவசம்',
-  )}</a>
+<a class="btn btn-brand btn-lg deskcta" href="${esc(APP_REGISTER)}">${o.body.includes('id="exp-locked"')
+    ? one('Unlock all explanations for free', 'எல்லா விளக்கங்களும் இலவசம்')
+    : one('Practise as timed tests, free', 'நேரக் கட்டுப்பாட்டுத் தேர்வாக எழுதுங்க, இலவசம்')}</a>
 ${INSTALL_SCRIPT}
 ${AUTH_FROM_SCRIPT}
 ${o.body.includes('id="exp-locked"') ? UNLOCK_SCRIPT : ''}
@@ -1670,14 +1669,14 @@ export function questionFaq(q, { paper, unit } = {}) {
     })
   }
   items.push({
-    q: 'Where can I see why this answer is correct?',
-    qTa: 'இந்த விடை ஏன் சரி என்று எங்கே பார்ப்பது?',
+    q: 'Can I practise questions like this as a test?',
+    qTa: 'இதுபோன்ற வினாக்களைத் தேர்வாக எழுதலாமா?',
     a:
-      `Create a free ${BRAND} account. The full explanation then shows on this question and on every other ` +
-      `previous-year question, in Tamil and English, including why each wrong option is wrong.`,
+      `Yes. A free ${BRAND} account lets you write every previous-year paper here as a timed test, ` +
+      `and tracks your score and your weak topics.`,
     aTa:
-      `இலவச ${BRAND} கணக்கு தொடங்குங்க. அதன் பிறகு இந்த வினாவுக்கும் மற்ற எல்லா முந்தைய ஆண்டு ` +
-      `வினாக்களுக்கும் தமிழிலும் ஆங்கிலத்திலும் முழு விளக்கம் தெரியும்.`,
+      `ஆம். இலவச ${BRAND} கணக்கில் இங்குள்ள ஒவ்வொரு முந்தைய ஆண்டு வினாத்தாளையும் நேரக் கட்டுப்பாட்டுத் ` +
+      `தேர்வாக எழுதலாம்; உங்கள் மதிப்பெண்ணும் பலவீனமான பகுதிகளும் கண்காணிக்கப்படும்.`,
   })
 
   return inlineFaq(items)
@@ -1716,14 +1715,15 @@ function openExplanation(q, correct, letters) {
     ? (() => {
         const items = letters
           .filter((L) => L !== correct && ww[L])
-          .map((L) => `<li><b>${esc(L)}</b> — ${mathText(ww[L])}</li>`)
+          .map((L) => `<li><b>${esc(L)}</b>: ${mathText(String(ww[L]).replace(/\s+[–—]\s+/g, ': '))}</li>`)
         return items.length ? `<ul class="why">${items.join('')}</ul>` : ''
       })()
     : ''
   const expEn = prose(q.explanation)
-  const expTa = q.explanation_ta ? `<div class="exp-ta" lang="ta">${prose(q.explanation_ta)}</div>` : ''
+  const expTa = q.explanation_ta ? `<div class="exp-ta l-ta tamil" lang="ta">${prose(q.explanation_ta)}</div>` : ''
   if (!expEn && !expTa && !whyHtml) return ''
-  return `<section class="exp">${expEn}${whyHtml}${expTa}</section>`
+  // l-en / l-ta: the language switch hides the other half, as everywhere else on the page.
+  return `<section class="exp">${expEn || whyHtml ? `<div class="l-en">${expEn}${whyHtml}</div>` : ''}${expTa}</section>`
 }
 
 /**
@@ -1965,10 +1965,10 @@ ${items
 
 /** The signup pitch that closes a listing page. */
 export function promo({
-  heading = 'Every explanation, free with an account',
-  headingTa = 'ஒவ்வொரு விளக்கமும், இலவசக் கணக்கில்',
-  text = 'The answers on this page are free to read. The reasoning behind them is in the app — a full explanation on every previous-year question, in Tamil and English, with why each wrong option is wrong. The same account turns these papers into timed mock tests. No card needed.',
-  textTa = 'இந்தப் பக்கத்தின் விடைகள் இலவசம். அவற்றின் காரணங்கள் App-ல் உள்ளன — ஒவ்வொரு முந்தைய ஆண்டு வினாவுக்கும் தமிழிலும் ஆங்கிலத்திலும் முழு விளக்கம், தவறான விடைகள் ஏன் தவறு என்பதுடன். அதே கணக்கில் இந்த வினாத்தாள்களை நேரக் கட்டுப்பாட்டுத் தேர்வாக எழுதலாம். Card தேவையில்லை.',
+  heading = 'Practise these as timed tests, free',
+  headingTa = 'இவற்றை நேரக் கட்டுப்பாட்டுத் தேர்வாக எழுதுங்க, இலவசம்',
+  text = 'The answers and explanations here are free to read. A free account turns these papers into timed mock tests in the exam pattern, and tracks your score and weak topics. No card needed.',
+  textTa = 'இங்குள்ள விடைகளும் விளக்கங்களும் இலவசம். இலவசக் கணக்கில் இந்த வினாத்தாள்களைத் தேர்வு முறைப்படி நேரக் கட்டுப்பாட்டுத் தேர்வாக எழுதலாம்; உங்கள் மதிப்பெண்ணும் பலவீனமான பகுதிகளும் கண்காணிக்கப்படும். Card தேவையில்லை.',
   cta = 'Create a free account',
   ctaTa = 'இலவசக் கணக்கு தொடங்குங்க',
   href = APP_REGISTER,

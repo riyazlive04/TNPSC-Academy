@@ -1,6 +1,6 @@
 # Search traffic recovery plan (2026-12-01)
 
-Status: PLAN, awaiting the user's decisions on P2.
+Status: P2 a+b and title dedupe DONE 2026-12-01 (user: "start with the fix"); P2c, P3-P5 open; P1 is the user's.
 
 ## What happened (Search Console + server logs, 2026-12-01)
 - 8-21 Oct: 2.07K clicks / 105K impressions. 24 Oct-6 Nov: 144 clicks / 3.96K impressions (-96%), across every page.

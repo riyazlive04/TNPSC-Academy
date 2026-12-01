@@ -54,4 +54,5 @@ Long-form history lives in Claude memory + `docs/`. This file records decisions 
   - 489 www alternates: fixed by the 2026-11-30 www 301.
   - 3,999 "crawled, not indexed" are thin question pages (the explanation is gated), so that needs a content decision.
   - 3,712 "discovered" are mostly the new CA pages and need time.
+- 2026-12-01 decision (user, "start with the fix"): PYQ archive explanations are PUBLIC; sign-up now sells timed tests and tracking. The CA archive keeps its gate for now (untouched). The /api/questions/archive-explanation endpoint stays for CA.
 

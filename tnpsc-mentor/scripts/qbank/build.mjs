@@ -610,25 +610,23 @@ const FAQ_ITEMS = [
     q: 'Does it cost anything?',
     qTa: 'இதற்குக் கட்டணம் உண்டா?',
     a:
-      'The questions and the correct answers are free to read, with no account and no sign-in. A free ' +
-      'account adds the explanation behind each answer, and lets you write these papers as timed tests. ' +
+      'The questions, the correct answers and the explanations are free to read, with no account and no ' +
+      'sign-in. A free account lets you write these papers as timed tests and tracks your progress. ' +
       'No card is needed for that.',
     aTa:
-      'வினாக்களையும் சரியான விடைகளையும் கணக்கு இல்லாமல், உள்நுழையாமல் இலவசமாகப் படிக்கலாம். இலவசக் ' +
-      'கணக்கு தொடங்கினால் ஒவ்வொரு விடைக்குமான விளக்கமும் கிடைக்கும்; இந்த வினாத்தாள்களை நேரக் ' +
-      'கட்டுப்பாட்டுத் தேர்வாகவும் எழுதலாம். அதற்கு Card தேவையில்லை.',
+      'வினாக்கள், சரியான விடைகள், விளக்கங்கள் அனைத்தையும் கணக்கு இல்லாமல், உள்நுழையாமல் இலவசமாகப் ' +
+      'படிக்கலாம். இலவசக் கணக்கு தொடங்கினால் இந்த வினாத்தாள்களை நேரக் கட்டுப்பாட்டுத் தேர்வாக எழுதலாம்; ' +
+      'உங்கள் முன்னேற்றமும் கண்காணிக்கப்படும். அதற்கு Card தேவையில்லை.',
   },
   {
     q: 'How do I see why an answer is correct?',
     qTa: 'ஒரு விடை ஏன் சரி என்று எப்படிப் பார்ப்பது?',
     a:
-      'Open any question and tap <b>Create a free account</b> under the explanation. It takes a minute. ' +
-      'After that the full explanation shows on every previous-year question, in Tamil and English, ' +
+      'Open any question. The full explanation is right under the answer, in Tamil and English, ' +
       'including why each wrong option is wrong.',
     aTa:
-      'எந்த வினாவையும் திறந்து, விளக்கத்தின் கீழ் உள்ள <b>இலவசக் கணக்கு தொடங்குங்க</b> என்பதை அழுத்துங்க. ' +
-      'ஒரு நிமிடம் போதும். அதன் பிறகு ஒவ்வொரு முந்தைய ஆண்டு வினாவுக்கும் தமிழிலும் ஆங்கிலத்திலும் முழு ' +
-      'விளக்கம், தவறான விடைகள் ஏன் தவறு என்பதுடன் தெரியும்.',
+      'எந்த வினாவையும் திறந்தால், விடைக்குக் கீழேயே தமிழிலும் ஆங்கிலத்திலும் முழு விளக்கம் உள்ளது, ' +
+      'தவறான விடைகள் ஏன் தவறு என்பதுடன்.',
   },
   {
     q: 'Can I read everything in Tamil?',
@@ -705,11 +703,13 @@ ${promo()}`
         math: slice.some((q) => hasMath(q.question_text)),
         prev: p > 1 ? hrefFor(p - 1) : undefined,
         next: p < pages ? hrefFor(p + 1) : undefined,
+        // Page 2+ repeats questions that have their own pages: navigation, not a destination.
+        // noindex,follow keeps the links crawlable (Search Console 2026-12-01: these sat in
+        // "Crawled - currently not indexed").
+        noindex: p > 1,
       }),
     )
-    // Only page 1 of a listing is worth a sitemap entry; the rest are reachable
-    // and indexable but they are navigation, not destinations.
-    track(thisPath, p === 1 ? 0.6 : 0.3, 'weekly')
+    if (p === 1) track(thisPath, 0.6, 'weekly')
   }
   return pages
 }
@@ -948,10 +948,10 @@ for (const u of liveUnits) {
       lede:
         `Every ${t.name} question TNPSC has asked in the papers we hold, under ${u.def.en}, with the ` +
         `correct answer marked in Tamil and English and the exam and year each one comes from. ` +
-        `Explanations are free with an account.`,
+        `Each one has its explanation.`,
       ledeTa:
         `${u.def.ta} பாடத்தின் கீழ், எங்களிடம் உள்ள வினாத்தாள்களில் TNPSC கேட்ட அனைத்து வினாக்களும், ` +
-        `சரியான விடை குறிக்கப்பட்டு. விளக்கங்கள் இலவசக் கணக்கில் கிடைக்கும்.`,
+        `சரியான விடை மற்றும் விளக்கத்துடன்.`,
       eyebrow: u.def.en,
       eyebrowTa: u.def.ta,
       stats: [{ value: n(t.questions.length), label: 'questions', labelTa: 'வினாக்கள்' }],
@@ -1004,6 +1004,10 @@ for (const p of paperList) {
 
 console.log('Writing question pages…')
 let done = 0
+// Generic stems ("Match List I with List II…") give many pages one title; those get their paper in it.
+const titleKey = (q) => plain(q.question_text, 95).toLowerCase() || q.id
+const sharedTitle = new Map()
+for (const u of liveUnits) for (const g of u.groups) for (const q of g.questions) sharedTitle.set(titleKey(q), (sharedTitle.get(titleKey(q)) ?? 0) + 1)
 for (const u of liveUnits) {
   for (const g of u.groups) {
     const list = g.questions
@@ -1089,7 +1093,9 @@ ${next ? `<a href="${esc(next._path)}"><i>${both('Next question →', 'அடு
       const unitForSections = { ...u.def, path: u.path }
       const faq = questionFaq(q, { paper: q._paper, unit: unitForSections })
       const answerHtml = answerSection(q)
-      const explanationHtml = explanationSection(q)
+      // Public since 2026-12-01: the gated pages were judged thin ("Crawled - currently not indexed").
+      const explanationHtml = explanationSection(q, { gate: false })
+      const hasExplanation = Boolean(explanationHtml)
       const repeatHtml = repeatNotice(repeats.get(q.id) ?? [], q)
 
       // The contents box lists what somebody arriving from a search came for.
@@ -1112,16 +1118,14 @@ ${relHtml}
 ${faq.html}
 ${nav}
 ${promo({
-        heading: 'See why — then try thirty more',
-        headingTa: 'ஏன் என்று பாருங்க — பிறகு இன்னும் முப்பது',
+        heading: 'Got this one? Try the rest as a test',
+        headingTa: 'இது சரியா? மற்றவற்றைத் தேர்வாக எழுதுங்க',
         text:
-          `A free account opens the full explanation for this question in Tamil and English, including why ` +
-          `each wrong option is wrong. It also unlocks the other ${n(Math.max(0, list.length - 1))} ` +
-          `previous-year questions we hold on ${groupName}, as a timed test in the 2026 Group 1 pattern.`,
+          `A free account turns the other ${n(Math.max(0, list.length - 1))} previous-year questions we hold ` +
+          `on ${groupName} into a timed test in the 2026 Group 1 pattern, and tracks your score and weak topics.`,
         textTa:
-          `இலவசக் கணக்கு இந்த வினாவின் முழு விளக்கத்தைத் தமிழிலும் ஆங்கிலத்திலும் திறக்கும் — தவறான ` +
-          `விடைகள் ஏன் தவறு என்பதுடன். இதே பிரிவில் உள்ள மற்ற ${n(Math.max(0, list.length - 1))} வினாக்களையும் ` +
-          `நேரக் கட்டுப்பாட்டுத் தேர்வாக எழுதலாம்.`,
+          `இலவசக் கணக்கில், இதே பிரிவில் உள்ள மற்ற ${n(Math.max(0, list.length - 1))} முந்தைய ஆண்டு வினாக்களையும் ` +
+          `நேரக் கட்டுப்பாட்டுத் தேர்வாக எழுதலாம்; உங்கள் மதிப்பெண்ணும் பலவீனமான பகுதிகளும் கண்காணிக்கப்படும்.`,
         cta: 'Create a free account',
         ctaTa: 'இலவசக் கணக்கு தொடங்குங்க',
       })}`
@@ -1131,7 +1135,11 @@ ${promo({
         page({
           // The question's own wording first, brand last: a verbatim search has
           // to match the front of the title.
-          title: `${plain(stem, 95)} — ${BRAND}`,
+          title: sharedTitle.get(titleKey(q)) > 1 && q._paper
+            ? `${plain(stem, 70)} (TNPSC ${q._paper.label} ${q._paper.year}) — ${BRAND}`
+            : `${plain(stem, 95)} — ${BRAND}`,
+          // No explanation = nothing beyond the answer key: kept out of the index and the sitemap.
+          noindex: !hasExplanation,
           // The answer goes in the meta description because it is public and it
           // is what the searcher wanted. The explanation is not promised as
           // visible — only as available.
@@ -1152,7 +1160,7 @@ ${promo({
             `${q._paper ? `TNPSC ${q._paper.label} ${q._paper.year}. ` : ''}` +
             `${stemTa ? `${plain(stemTa, 110)} ` : ''}` +
             (excerpt(q.explanation, { max: 120, whole: 0 }).text ||
-              `Full explanation free with a ${BRAND} account.`),
+              `TNPSC previous year question with answer.`),
           path: q._path,
           crumbs: [
             HUB,
@@ -1175,7 +1183,7 @@ ${promo({
           next: next?._path,
         }),
       )
-      track(q._path, 0.7, 'monthly')
+      if (hasExplanation) track(q._path, 0.7, 'monthly')
       if (++done % 2000 === 0) console.log(`  ${n(done)} / ${n(clean.length)}`)
     }
   }

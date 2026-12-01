@@ -164,3 +164,9 @@ Not covered by automated tests: the unlock endpoint's DB path (route handlers ha
   - Notes page: Download is hidden until signed in, then fetches with Bearer and saves TNPSCMentors-ambedkar-notes.pdf.
 - qbank rebuild: no `?from=` in any question page; verify: no problems. CA test.mjs 9/9.
 
+## seo-recovery-p2 (2026-12-01)
+- qbank build + verify: no problems. The explanation-published check found 445 of 3,115 probed; 16 didn't match verbatim (prose() turns "(1) …" lines into lists). The tolerance is 10%, so a re-gate fails it.
+- Spot checks: no exp-locked, index,follow on a question page; noindex,follow on page-2; no page-2 URLs in the sitemap; 87 paper-suffixed titles. The CTA reads "Practise as timed tests, free".
+- Browser (serve.mjs): the explanation and why-list show; EN mode hides Tamil, TA mode hides English, both shows both; 0 long dashes in the explanation block.
+- CA test.mjs 9/9 (shared chrome).
+
