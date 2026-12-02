@@ -18,6 +18,7 @@
 import katex from 'katex'
 import { ALL_UNITS } from './taxonomy.mjs'
 import { stemHtml } from './stemfmt.mjs'
+import { norm, parseQuery, runSearch } from './search.mjs'
 
 export const ORIGIN = 'https://tnpscmentors.in'
 export const BASE = '/questions'
@@ -424,8 +425,42 @@ html.lang-asking{overflow:hidden}
 .mainnav a:hover{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
 .head-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .head-actions .btn{padding:9px 15px;font-size:13.5px}
-@media (max-width:639px){.head-actions .btn:not(.login){display:none}}
+@media (max-width:639px){.head-actions .btn:not(.login):not(.srch){display:none}}
 .head-actions .login{padding:9px 13px}
+.head-actions .srch{padding:8px 10px;display:inline-flex}
+.head-actions .srch svg{width:18px;height:18px}
+/* The search icon has to fit beside the language switch and Log in on a 320px phone, in Tamil. */
+@media (max-width:420px){
+  .site-head .row{gap:6px}
+  .head-actions{gap:4px}
+  .brand img{height:30px;width:30px}
+  .langset button{padding:6px 7px}
+  .head-actions .srch{padding:7px 8px}
+  .head-actions .login{padding:9px 9px}
+}
+/* Tamil labels are ~2x wider: at 320px the logo is the only thing that can give way. */
+@media (max-width:340px){html[data-lang="ta"] .brand{display:none}}
+
+/* ── Keyword search ─────────────────────────────────────────────────────── */
+.qs-form{display:flex;gap:8px;margin:14px 0 6px}
+.qs-form input{flex:1 1 auto;min-width:0;padding:12px 14px;font:inherit;font-size:16px;
+  border:1.5px solid var(--line);border-radius:var(--r-field);background:var(--card);color:var(--ink)}
+.qs-form input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgb(110 79 232 / .18)}
+.qs-form .btn{flex:0 0 auto}
+.qs-hint{font-size:13.5px;color:var(--ink2);margin:0 0 8px}
+.qs-status{font-weight:600;margin:14px 0 8px}
+.qs-years{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.qs-years a{display:inline-block;padding:4px 11px;border-radius:999px;background:var(--brand-soft);
+  color:var(--brand-dark);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.qs-y{font-size:18px;margin:22px 0 8px;scroll-margin-top:calc(var(--head-h) + 10px)}
+.qs-list{list-style:none;margin:0;padding:0}
+.qs-list li{padding:14px 16px;margin:0 0 8px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r-field)}
+.qs-list .st{display:block;font-weight:700;color:var(--ink);line-height:1.45;overflow-wrap:anywhere}
+.qs-list .st .l-ta{font-weight:600;font-size:.95em;margin-top:4px;color:var(--ink2)}
+.qs-list .meta{display:block;font-size:13px;color:var(--ink2);margin-top:6px}
+.qs-list .ans{display:block;font-size:14px;margin-top:4px;overflow-wrap:anywhere}
+.qs-list mark{background:rgb(255 214 10 / .45);color:inherit;border-radius:3px}
 
 /* ── Breadcrumbs ─────────────────────────────────────────────────────────── */
 /* Pills, not a slash-separated line: they survive a long question title on a
@@ -1312,6 +1347,7 @@ ${INSTALL_BAR}
 <a href="/tnpsc-group-1-answer-key-2026">${one('Answer key', 'விடைக்குறிப்பு')}</a>
 </nav>
 <div class="head-actions">
+<a class="btn btn-ghost srch" href="${BASE}/search/" aria-label="Search questions" title="Search questions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg></a>
 ${LANG_SWITCH}
 <a class="btn btn-ghost login" href="${esc(APP_ENTRY)}">${one('Log in', 'உள்நுழை')}</a>
 <a class="btn btn-brand" href="${esc(APP_REGISTER)}">${one('Free account', 'இலவசக் கணக்கு')}</a>
@@ -2022,3 +2058,127 @@ export function pager(pageNo, pages, hrefFor) {
 export function n(x) {
   return Number(x).toLocaleString('en-IN')
 }
+
+// ─── Keyword search (build-docs/features/question-search.md) ────────────────
+
+/** The search box. A plain GET form, so it works without JavaScript. */
+export function searchForm({ autofocus = false } = {}) {
+  return `<form class="qs-form" role="search" action="${BASE}/search/" method="get">
+<label class="vh" for="qs-q">Search questions</label>
+<input id="qs-q" name="q" type="search" maxlength="200" autocomplete="off" enterkeyhint="search"${autofocus ? ' autofocus' : ''}
+ placeholder="Keyword, e.g. Vaikom, Article 356, வைக்கம்">
+<button class="btn btn-brand" type="submit">${one('Search', 'தேடு')}</button>
+</form>
+<p class="qs-hint">${both(
+    'Searches every question and its options. Add a year or an exam to narrow it: "Vaikom 2019", "Group 4 Thirukkural".',
+    'ஒவ்வொரு வினாவிலும் அதன் விடைத் தேர்வுகளிலும் தேடும். ஆண்டு அல்லது தேர்வைச் சேர்க்கலாம்: "வைக்கம் 2019", "Group 4 திருக்குறள்".',
+  )}</p>`
+}
+
+export const SEARCH_MAX_SHOWN = 200
+
+// Runs in the browser (embedded via toString). Data text only reaches the
+// markup through esc(), so a stem or the query can never inject HTML.
+function searchClient(INDEX_URL, MAX_SHOWN, norm, parseQuery, runSearch) {
+  var input = document.getElementById('qs-q')
+  var status = document.getElementById('qs-status')
+  var out = document.getElementById('qs-out')
+  var raw = new URLSearchParams(location.search).get('q') || ''
+  input.value = raw
+  var EX = { 1: ['Group 1', 'குரூப் 1'], 2: ['Group 2 / 2A', 'குரூப் 2 / 2A'], 4: ['Group 4 / VAO', 'குரூப் 4 / VAO'] }
+  function esc(t) {
+    return String(t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+    })
+  }
+  function one(e, t) {
+    return '<span class="one"><span class="l-en">' + e + '</span><span class="l-ta tamil" lang="ta">' + t + '</span></span>'
+  }
+  function cut(t) {
+    return t.length > 280 ? t.slice(0, 279).replace(/\s+\S*$/, '') + '…' : t
+  }
+  // Highlights query words; each piece is escaped on its own.
+  function hl(t, words) {
+    var low = norm(t)
+    if (!words.length || low.length !== t.length) return esc(t)
+    var marks = []
+    words.forEach(function (w) {
+      for (var k = low.indexOf(w); k >= 0; k = low.indexOf(w, k + w.length)) marks.push([k, k + w.length])
+    })
+    marks.sort(function (a, b) { return a[0] - b[0] })
+    var html = ''
+    var at = 0
+    marks.forEach(function (m) {
+      if (m[0] < at) return
+      html += esc(t.slice(at, m[0])) + '<mark>' + esc(t.slice(m[0], m[1])) + '</mark>'
+      at = m[1]
+    })
+    return html + esc(t.slice(at))
+  }
+  // A question with no Tamil shows its English in Tamil mode too, never a blank.
+  function pair(enT, taT, words) {
+    if (!taT || !enT) return hl(cut(enT || taT), words)
+    return '<span class="l-en">' + hl(cut(enT), words) + '</span><span class="l-ta tamil" lang="ta">' + hl(cut(taT), words) + '</span>'
+  }
+  if (!raw.trim()) return
+  status.textContent = 'Searching…'
+  fetch(INDEX_URL)
+    .then(function (r) {
+      if (!r.ok) throw new Error(r.status)
+      return r.json()
+    })
+    .then(function (d) {
+      var q = parseQuery(raw, d.years)
+      var shown = esc(raw.trim())
+      if (!q.words.length && !q.exam && !q.year) {
+        status.innerHTML = one('Type at least two letters.', 'குறைந்தது இரண்டு எழுத்துகள் தட்டச்சு செய்யுங்க.')
+        return
+      }
+      var res = runSearch(d.q, q)
+      if (!res.total) {
+        status.innerHTML = one('No questions found for “' + shown + '”. Try fewer or shorter words.',
+          '“' + shown + '” க்கு வினாக்கள் இல்லை. குறைவான அல்லது சிறிய சொற்களை முயலுங்க.')
+        return
+      }
+      var years = Object.keys(res.counts).map(Number).sort(function (a, b) { return b - a })
+      status.innerHTML = one(res.total + ' question' + (res.total === 1 ? '' : 's') + ' for “' + shown + '” in ' +
+        years.length + ' year' + (years.length === 1 ? '' : 's'),
+        '“' + shown + '”: ' + years.length + ' ஆண்டுகளில் ' + res.total + ' வினாக்கள்')
+      var html = '<ul class="qs-years" aria-label="Questions per year">' + years.map(function (y) {
+        return '<li><a href="#y' + y + '">' + y + ' · ' + res.counts[y] + '</a></li>'
+      }).join('') + '</ul>'
+      var year = 0
+      res.hits.slice(0, MAX_SHOWN).forEach(function (h) {
+        var e = h.e
+        if (e[2] !== year) {
+          html += (year ? '</ul>' : '') + '<h2 class="qs-y" id="y' + e[2] + '">' + e[2] +
+            ' <small>(' + res.counts[e[2]] + ')</small></h2><ul class="qs-list">'
+          year = e[2]
+        }
+        var a = e[7]
+        var ans = a >= 0 ? pair(e[5][a] || '', e[6][a] || '', q.words) : ''
+        html += '<li><a class="st" href="' + esc(e[0]) + '">' + pair(e[3], e[4], q.words) + '</a>' +
+          '<span class="meta">' + one('TNPSC ' + EX[e[1]][0] + ' · ' + e[2], 'TNPSC ' + EX[e[1]][1] + ' · ' + e[2]) + '</span>' +
+          (ans ? '<span class="ans"><b>' + one('Answer', 'விடை') + ' (' + 'ABCDE'[a] + '):</b> ' + ans + '</span>' : '') +
+          '</li>'
+      })
+      html += '</ul>'
+      if (res.total > MAX_SHOWN) {
+        html += '<p class="qs-hint">' + one('Showing the first ' + MAX_SHOWN + ' of ' + res.total +
+          '. Add a word, a year or an exam to narrow it.',
+          res.total + ' இல் முதல் ' + MAX_SHOWN + ' காட்டப்படுகின்றன. ஒரு சொல், ஆண்டு அல்லது தேர்வைச் சேர்த்துச் சுருக்குங்க.') + '</p>'
+      }
+      out.innerHTML = html
+    })
+    .catch(function () {
+      status.innerHTML = one('Could not load the search. Check your connection and ', 'தேடலை ஏற்ற முடியவில்லை. இணைப்பைச் சரிபார்த்து ') +
+        '<a href="">' + one('try again', 'மீண்டும் முயலுங்க') + '</a>.'
+    })
+}
+
+export const SEARCH_SCRIPT = `<script>(function(){
+${norm.toString()}
+${parseQuery.toString()}
+${runSearch.toString()}
+(${searchClient.toString()})(${JSON.stringify(`${BASE}/search-index.json`)}, ${SEARCH_MAX_SHOWN}, norm, parseQuery, runSearch);
+})();</script>`

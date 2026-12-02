@@ -121,6 +121,27 @@ else {
   }
 }
 
+// ─── Keyword search (features/question-search.md) ────────────────────────────
+// Every result must land on a built page, and the search page must stay out of
+// the index: to a crawler it is an empty shell.
+const searchIndex = join(OUT, 'search-index.json')
+const searchPage = join(OUT, 'search', 'index.html')
+if (!existsSync(searchIndex)) problems.push('search-index.json is missing')
+else {
+  const { years, q: entries } = JSON.parse(readFileSync(searchIndex, 'utf8'))
+  if (!entries.length) problems.push('search-index.json is empty')
+  for (const e of entries) {
+    if (!served.has(e[0])) problems.push(`search-index.json: ${e[0]} is not served`)
+    if (![1, 2, 4].includes(e[1]) || !years.includes(e[2])) problems.push(`search-index.json: ${e[0]} has a bad exam/year`)
+  }
+  console.log(`search index: ${entries.length} questions, ${years.length} years`)
+}
+if (!existsSync(searchPage)) problems.push('search/index.html is missing')
+else if (!readFileSync(searchPage, 'utf8').includes('content="noindex,follow"')) problems.push('search page is indexable')
+for (const f of files.filter((x) => /sitemap.*\.xml$/.test(x))) {
+  if (readFileSync(f, 'utf8').includes(`${BASE}/search/`)) problems.push(`${relative(OUT, f)} lists the search page`)
+}
+
 // ─── Only the OPENING of an explanation may be in the HTML ───────────────────
 // This check used to assert that no explanation text reached the page at all.
 // That stopped being the policy: `excerpt` in render.mjs publishes the opening

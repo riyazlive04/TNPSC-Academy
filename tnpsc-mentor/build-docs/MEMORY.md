@@ -56,3 +56,7 @@ Long-form history lives in Claude memory + `docs/`. This file records decisions 
   - 3,712 "discovered" are mostly the new CA pages and need time.
 - 2026-12-01 decision (user, "start with the fix"): PYQ archive explanations are PUBLIC; sign-up now sells timed tests and tracking. The CA archive keeps its gate for now (untouched). The /api/questions/archive-explanation endpoint stays for CA.
 
+
+## Question keyword search (2026-12-02)
+- User: public archive search for everyone; in-app search for admins only. Match question + all options + year + exam. PYQ only, no CA.
+- Wrong options also match a keyword, so stem/answer hits rank above option-only hits (my mitigation, flagged to user).

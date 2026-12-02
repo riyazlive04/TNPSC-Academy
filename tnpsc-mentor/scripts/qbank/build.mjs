@@ -43,7 +43,10 @@ import {
   APP_REGISTER,
   APP_ENTRY,
   CA_STRIP_SSI,
+  searchForm,
+  SEARCH_SCRIPT,
 } from './render.mjs'
+import { indexEntry, EXAMS } from './search.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(HERE, '../..')
@@ -844,6 +847,7 @@ writePage(
 <a class="btn btn-ghost btn-lg" href="${esc(APP_ENTRY)}">${one('Log in', 'உள்நுழை')}</a>
 </div>
 </section>
+${searchForm()}
 ${CA_STRIP_SSI}
 <h2 class="sec reveal" id="papers">${both('Choose your exam', 'உங்கள் தேர்வைத் தேர்ந்தெடுங்க')}</h2>
 <p class="sub">${both(
@@ -863,6 +867,44 @@ ${paperSections()}
 // The hub is NOT tracked here. It now lives at `/`, and a sitemap may only
 // list URLs at or below its own path — this one is served from /questions/,
 // so the root sitemap (public/sitemap.xml) is what carries the home page.
+
+// ─── Keyword search ──────────────────────────────────────────────────────────
+// One bilingual index of every published question that has a paper (exam +
+// year), read only by the search page. Same rows and slugs as the pages, so a
+// result can never point at a page that was not built. See search.mjs.
+
+const searchRows = clean.filter((q) => q._paper && EXAMS[q.category])
+write(
+  'search-index.json',
+  JSON.stringify({
+    years: [...new Set(searchRows.map((q) => Number(q.year)))].sort((a, b) => b - a),
+    q: searchRows.map((q) => indexEntry(q, EXAMS[q.category])),
+  }),
+)
+console.log(`  search index: ${n(searchRows.length)} questions`)
+
+// noindex and kept out of the sitemap: results are built in the browser, so to
+// a crawler this is an empty page.
+writePage(
+  `${BASE}/search/`,
+  page({
+    title: `Search TNPSC previous year questions | ${BRAND}`,
+    description:
+      `Search ${n(searchRows.length)} TNPSC Group 1, Group 2 / 2A and Group 4 previous-year questions by keyword, ` +
+      `in Tamil or English, and see which years each topic was asked.`,
+    path: `${BASE}/search/`,
+    crumbs: [HUB, { name: 'Search', path: `${BASE}/search/` }],
+    noindex: true,
+    body: `<section class="hero">
+<h1>${en('Search previous year questions')}${ta('முந்தைய ஆண்டு வினாக்களில் தேடுங்க')}</h1>
+${searchForm({ autofocus: true })}
+</section>
+<p id="qs-status" class="qs-status" role="status" aria-live="polite"></p>
+<div id="qs-out"></div>
+<noscript><p>${both('Search needs JavaScript. You can still browse by paper or subject.', 'தேடலுக்கு JavaScript தேவை. வினாத்தாள் அல்லது பாடம் வாரியாகப் பார்க்கலாம்.')}</p></noscript>
+${SEARCH_SCRIPT}`,
+  }),
+)
 
 // ─── The past-papers hub ─────────────────────────────────────────────────────
 

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-02
+- feat(question-search): keyword search for the public PYQ archive. `/questions/search/?q=` (noindex) lists every matching question with its exam and year, grouped by year with per-year counts; matches the question and all options in both languages, plus exam ("group 2", "vao") and year filters. Search icon in every static page header, search box on the home page. One bilingual `search-index.json` (3.5 MB, ~870 KB gzip) fetched only on the search page.
+
 ## 2026-12-01
 - feat(seo-recovery-p2): question pages show the full explanation publicly (+ why each wrong option is wrong), wired to the EN/TA switch. Listing pages 2+ and the 3 questions with no explanation are noindex,follow and out of the sitemap (5,855 -> 5,349 URLs). Generic duplicate stems get "(TNPSC <paper> <year>)" in the title (87 pages). All "explanations free with an account" copy was rewritten to sell timed tests and tracking. verify.mjs now checks that explanations ARE published.
 - feat(practice-pages): quiz attempts on /practicemcq-<slug> are saved as completed test_sessions (history, Insights, streak) via POST /api/practice/:slug/submit; Tamil title spelled as in the notes.

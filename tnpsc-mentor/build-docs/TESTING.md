@@ -1,5 +1,15 @@
 # Testing
 
+## Question keyword search, public archive (2026-12-02)
+| Test | Maps to | Result |
+|---|---|---|
+| `src/__tests__/qbankSearch.test.ts` (16): indexEntry, parseQuery, runSearch, embedded page script vs DOM stubs | AC2 matches + links, AC3 year grouping/counts/order, AC4 AND + EN/TA, AC8 no fetch without a query, AC9 exam/year filters, XSS escaping, 200 cap, fetch failure | 16/16 pass |
+| `verify.mjs` new checks: every index path is a built page, exam/year valid, search page noindex, not in any sitemap | AC2, AC5, AC6 | pass: 5,273 questions, 14 years |
+| Playwright on local `serve.mjs`: desktop + 320 px EN/TA/both, "vaikom", "வைக்கம்", "article 356 group 4", `<img onerror>` query | AC1, AC7 | results render, 0 page errors, injection shown as text |
+| Failure found: header icon made 320–389 px phones scroll sideways (+45 px; Tamil at 320 px was already +28 px before) | AC7 | fixed: tighter header spacing ≤420 px; logo hidden ≤340 px in Tamil. 320/360/390 px all fit in EN/TA/both |
+| Failure found: in vitest, Vite rewrote imported names inside the stringified page script | test harness | fixed at the root: functions are passed in as parameters, so the embedded code no longer depends on how the module was loaded |
+| Regression: `npx vitest run`, qbank build + verify + test-stems, CA archive build + verify + test.mjs, `tsc --noEmit` | impact map (shared render.mjs) | 26 files / 247 tests pass; all builds clean |
+
 ## Public current-affairs archive (2026-11-18)
 | Test | Maps to | Result |
 |---|---|---|

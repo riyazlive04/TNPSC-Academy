@@ -1,3 +1,17 @@
+# Plan — Keyword search on the question archive (2026-12-02) — AWAITING APPROVAL
+
+## Goal and scope
+- Search box on every `/questions/` page; results page lists matching PYQ questions with exam + year and a per-year count. Matches question, all options, year and exam name.
+- Admin-only in-app search page backed by an admin API endpoint.
+- Out of scope: learner in-app search, CA search, searching explanations, fuzzy/spelling-tolerant matching.
+
+## Project memory respected
+- Same pyq/pyq2/pyq4 allow-list as the pages; built on the VPS like the rest of the archive.
+- Search page noindex (thin-page lesson from Search Console 2026-12-01).
+
+## Features
+1. `question-search` (public archive) then 2. admin in-app search — see features/question-search.md.
+
 # Plan — Web app follows the Group 1 Answer Key 2026 page (2026-11-24, v3)
 - User: Android keeps the app look; the WEB looks like `/tnpsc-group-1-answer-key-2026` (text-link header, main column + right sidebar of boxed link lists, boxed rows). Supersedes v2's "keep the app look on web" (8056bc9 undone).
 - Done: v1 look restored; phone-width web menu; `SidebarBox` + `PracticeSidebar`; real links (v2 feature 3).
