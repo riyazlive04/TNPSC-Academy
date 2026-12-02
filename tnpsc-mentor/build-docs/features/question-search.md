@@ -1,4 +1,4 @@
-# Feature: Keyword search on the question archive (2026-12-02) — public archive BUILT 2026-12-02 (local, not deployed); admin in-app search NEXT
+# Feature: Keyword search on the question archive (2026-12-02) — public archive LIVE 2026-12-02 (8c3e124, built on the VPS); admin in-app search BUILT 2026-12-02 (needs server + web deploy; Android via OTA)
 
 ## Purpose
 A student types a keyword ("Vaikom", "Article 356", "வைக்கம்") on any archive page and gets a list of every matching previous-year question with its exam and year, plus a per-year count ("2019 ×2, 2022 ×1"), so they can see how often a topic is asked and open each question.
@@ -56,4 +56,10 @@ A student types a keyword ("Vaikom", "Article 356", "வைக்கம்") on 
 - Header has a search ICON linking to `/questions/search/`, not a full box: the header already holds nav, language switch and two buttons. The full box is on the home page (under the hero) and on the search page.
 - `scripts/qbank/search.mjs` holds the pure functions; render.mjs embeds them via `toString()` and passes them into the page script as parameters.
 - Known data limit: English spellings vary ("Vaikom" finds 3 questions, "வைக்கம்" finds 8). No fuzzy matching; out of scope.
-- Deploy: VPS on-box archive rebuild (see public-question-archive memory). No nginx or server change.
+- Deployed 2026-12-02 on the VPS (fresh export, 5,573 questions, verify clean). Backup of the previous live tree: /root/questions.bak-20261202-234021. Live index is 1.38 MB gzip over the wire.
+
+## As built: admin in-app search (2026-12-02)
+- `server/src/lib/questionSearch.ts`: query parser and ranker (same rules as search.mjs; a 4-digit number from 2010 to 2035 counts as a year filter). Words are cut down to letters, marks and digits, so LIKE wildcards and PostgREST syntax can't get in.
+- Route: light columns paged 1,000 at a time (up to 10,000) give exact counts and ranking; then `select *` for the top 200 ids. Service-role client because `authenticated` has no SELECT on correct_answer; `requireAdmin` is the gate.
+- Page `/admin/question-search` (role admin), query in `?q=`. `AdminQuestionRow` was moved out of AdminQuestionsPage into components/Admin so both pages share edit / show-hide / delete.
+- No DB migration.

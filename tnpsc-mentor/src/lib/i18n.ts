@@ -2219,6 +2219,20 @@ const STRINGS = {
     ta: 'மாணவர்கள் திருத்தத்திற்காகக் குறித்த வினாக்கள்',
   },
   couponsTab: { en: 'Coupons', ta: 'கூப்பன்கள்' },
+  // ─── Admin question search ─────────────────────────────────────────────────
+  questionSearch: { en: 'Search PYQs', ta: 'PYQ தேடல்' },
+  questionSearchSub: {
+    en: 'Every Group 1, 2 and 4 question, hidden ones too. Add a year or "group 2" to narrow it.',
+    ta: 'குரூப் 1, 2, 4 வினாக்கள் அனைத்தும், மறைக்கப்பட்டவை உட்பட. ஆண்டு அல்லது "group 2" சேர்த்துச் சுருக்கலாம்.',
+  },
+  searchAction: { en: 'Search', ta: 'தேடு' },
+  questionSearchNone: { en: 'No questions match. Try fewer or shorter words.', ta: 'பொருந்தும் வினாக்கள் இல்லை. குறைவான அல்லது சிறிய சொற்களை முயலுங்க.' },
+  questionsWord: { en: 'questions', ta: 'வினாக்கள்' },
+  yearsWord: { en: 'years', ta: 'ஆண்டுகள்' },
+  questionSearchCapped: {
+    en: 'Showing the first {shown} of {total}. Add a word, a year or an exam to narrow it.',
+    ta: '{total} இல் முதல் {shown} காட்டப்படுகின்றன. ஒரு சொல், ஆண்டு அல்லது தேர்வைச் சேர்த்துச் சுருக்குங்க.',
+  },
   sduiTab: { en: 'Screen layouts', ta: 'திரை அமைப்புகள்' },
   appTab: { en: 'App', ta: 'ஆப்' },
   materialsTab: { en: 'Materials', ta: 'பொருட்கள்' },

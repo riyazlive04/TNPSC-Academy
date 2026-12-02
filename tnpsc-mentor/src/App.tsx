@@ -80,6 +80,7 @@ const QuizInstructionsPage = lazy(() => import('./pages/QuizInstructionsPage'))
 const QuizPage = lazy(() => import('./pages/QuizPage'))
 const AdminQuestionsPage = lazy(() => import('./pages/AdminQuestionsPage'))
 const AdminReportsPage = lazy(() => import('./pages/AdminReportsPage'))
+const AdminQuestionSearchPage = lazy(() => import('./pages/AdminQuestionSearchPage'))
 const ResultPage = lazy(() => import('./pages/ResultPage'))
 const InsightsPage = lazy(() => import('./pages/InsightsPage'))
 const ProfilePage = lazy(() => import('./pages/ProfilePage'))
@@ -158,6 +159,7 @@ const SHELL_ROUTES: RouteDef[] = [
   { path: '/quiz/instructions', element: <QuizInstructionsPage /> },
   { path: '/admin/questions', element: <AdminQuestionsPage /> },
   { path: '/admin/reports', element: <AdminReportsPage />, role: 'admin' },
+  { path: '/admin/question-search', element: <AdminQuestionSearchPage />, role: 'admin' },
   { path: '/result', element: <ResultPage /> },
   { path: '/insights', element: <InsightsPage /> },
   { path: '/profile', element: <ProfilePage /> },

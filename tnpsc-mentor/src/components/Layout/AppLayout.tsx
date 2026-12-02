@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { Home, ShieldCheck, RefreshCw, User, BarChart3, Sun, Moon, Flag, Library, CalendarDays, Trophy, Eye, EyeOff, Coins, Menu as MenuIcon, X } from 'lucide-react'
+import { Home, ShieldCheck, RefreshCw, User, BarChart3, Sun, Moon, Flag, Search, Library, CalendarDays, Trophy, Eye, EyeOff, Coins, Menu as MenuIcon, X } from 'lucide-react'
 import { useAuth } from '../../hooks/useAuth'
 import WorkspaceSwitch from './WorkspaceSwitch'
 import { useCreditsStore } from '../../store/creditsStore'
@@ -79,6 +79,7 @@ const MOBILE_LEARNER_NAV = [
 const ADMIN_NAV = [
   { to: '/test-arena', icon: Home, key: 'home' as const, short: 'home' as const },
   { to: '/admin/reports', icon: Flag, key: 'reports' as const, short: 'reports' as const },
+  { to: '/admin/question-search', icon: Search, key: 'questionSearch' as const, short: 'searchAction' as const },
 ]
 
 /**

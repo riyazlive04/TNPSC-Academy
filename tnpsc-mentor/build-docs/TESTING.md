@@ -1,5 +1,13 @@
 # Testing
 
+## Question keyword search, admin in-app (2026-12-02)
+| Test | Maps to | Result |
+|---|---|---|
+| `server/src/__tests__/adminQuestionSearch.test.ts` (9): real admin router in a test Express app, auth mocked, in-memory PostgREST fake | AC10 (401/403 for non-admins, PYQ only, hidden rows included, full rows), AC2/AC3/AC4/AC9 query rules, paging past the 1,000-row cap (1,500 rows -> exact counts, 200 returned), 400 on empty/short/over-200 queries, wildcard/PostgREST syntax stripped | 9/9 pass |
+| Read-only run of the same query sequence on the VPS against the live DB | PostgREST `or`/`ilike` syntax, Tamil matching, paging | "vaikom" 4, "வைக்கம்" 10, "article 356" 5, "group 4 thirukkural" 4, "the" 3,612 across 14 years, hostile input 0 |
+| Playwright on `vite` dev with stubbed API: admin desktop, admin 320 px Tamil, student | AC10 UI: grouped by year with counts, hidden badge, editor opens; student redirected and search API never called; no sideways scroll | pass, 0 page errors |
+| Regression: app vitest, server vitest, both `tsc --noEmit`, `vite build`, eslint on touched files | AdminQuestionsPage (row moved to components/Admin/AdminQuestionRow.tsx), AppLayout nav, App routes | 247 + 89 tests pass; builds clean; only 2 pre-existing lint warnings |
+
 ## Question keyword search, public archive (2026-12-02)
 | Test | Maps to | Result |
 |---|---|---|

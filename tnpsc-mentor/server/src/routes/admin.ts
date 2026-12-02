@@ -2,6 +2,8 @@ import { Router } from 'express'
 import { asyncH, sendDbError } from '../util.js'
 import { requireAuth, requireAdmin, type AuthedRequest } from '../middleware/auth.js'
 import { notifyReportResolved } from '../lib/reportResolved.js'
+import { supabaseAdmin } from '../supabase.js'
+import { PYQ_CATEGORIES, SEARCH_COLS, parseAdminQuery, rankRows, wordFilter } from '../lib/questionSearch.js'
 
 const router = Router()
 
@@ -27,6 +29,55 @@ router.post(
     const { data, error } = await req.db!.rpc('admin_list_questions', { p_config: config })
     if (error) return sendDbError(res, error)
     res.json({ questions: data ?? [] })
+  })
+)
+
+// ─── GET /api/admin/questions/search?q= ──────────────────────────────────────
+// Keyword search across the PYQ banks, inactive rows included (admins fix those
+// too). Service-role read: `authenticated` has no SELECT on correct_answer, and
+// requireAdmin above is the gate. Light columns first (paged past PostgREST's
+// 1,000-row cap) for exact per-year counts + ranking, then full rows for the top.
+const SEARCH_SHOWN = 200
+const SEARCH_PAGE = 1000
+const SEARCH_MAX_SCAN = 10000
+router.get(
+  '/questions/search',
+  asyncH(async (req: AuthedRequest, res) => {
+    const raw = typeof req.query.q === 'string' ? req.query.q : ''
+    if (raw.length > 200) return res.status(400).json({ error: 'Search is too long (200 characters max).' })
+    const q = parseAdminQuery(raw)
+    if (!q.words.length && !q.category && !q.year) {
+      return res.status(400).json({ error: 'Type at least two letters.' })
+    }
+    const light = ['id', 'year', 'correct_answer', ...SEARCH_COLS].join(', ')
+    const rows: Record<string, unknown>[] = []
+    for (let from = 0; from < SEARCH_MAX_SCAN; from += SEARCH_PAGE) {
+      let query = supabaseAdmin
+        .from('questions')
+        .select(light)
+        .in('category', q.category ? [q.category] : [...PYQ_CATEGORIES])
+        .order('id')
+        .range(from, from + SEARCH_PAGE - 1)
+      if (q.year) query = query.eq('year', q.year)
+      for (const w of q.words) query = query.or(wordFilter(w))
+      const { data, error } = await query
+      if (error) return sendDbError(res, error)
+      rows.push(...((data ?? []) as unknown as Record<string, unknown>[]))
+      if (!data || data.length < SEARCH_PAGE) break
+    }
+    const counts: Record<number, number> = {}
+    for (const r of rows) counts[Number(r.year) || 0] = (counts[Number(r.year) || 0] ?? 0) + 1
+    const topIds = rankRows(rows as { year?: number | null }[], q.words)
+      .slice(0, SEARCH_SHOWN)
+      .map((r) => (r as { id: string }).id)
+    let questions: Record<string, unknown>[] = []
+    if (topIds.length) {
+      const { data, error } = await supabaseAdmin.from('questions').select('*').in('id', topIds)
+      if (error) return sendDbError(res, error)
+      const byId = new Map((data ?? []).map((r) => [r.id as string, r]))
+      questions = topIds.map((id) => byId.get(id)).filter((r): r is Record<string, unknown> => !!r)
+    }
+    res.json({ total: rows.length, counts, questions, truncated: rows.length >= SEARCH_MAX_SCAN })
   })
 )
 

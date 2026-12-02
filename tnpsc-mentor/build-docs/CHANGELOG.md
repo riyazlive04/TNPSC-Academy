@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-02
+- feat(question-search): admin-only in-app PYQ search at /admin/question-search (nav tab "Search"). GET /api/admin/questions/search reads all three PYQ banks incl. hidden rows (service role behind requireAdmin), pages past the 1,000-row cap for exact per-year counts, ranks, returns full rows for the top 200. Rows reuse the bank list's edit / show-hide / delete controls (AdminQuestionRow moved to components/Admin).
 - feat(question-search): keyword search for the public PYQ archive. `/questions/search/?q=` (noindex) lists every matching question with its exam and year, grouped by year with per-year counts; matches the question and all options in both languages, plus exam ("group 2", "vao") and year filters. Search icon in every static page header, search box on the home page. One bilingual `search-index.json` (3.5 MB, ~870 KB gzip) fetched only on the search page.
 
 ## 2026-12-01

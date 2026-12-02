@@ -65,6 +65,14 @@ export const isApiConfigured = Boolean(import.meta.env.VITE_API_URL)
  * through separate VITE_* build flags, which could (and once did) drift out
  * of sync with the server's own AiSensy/MSG91/Telegram-bot config state.
  */
+/** GET /api/admin/questions/search: full rows for the top 200, exact counts for all matches. */
+export interface AdminQuestionSearch {
+  total: number
+  counts: Record<number, number>
+  questions: Question[]
+  truncated: boolean
+}
+
 export interface AuthConfig {
   google: boolean
   whatsappOtp: boolean
@@ -1172,6 +1180,9 @@ export const api = {
       body: { config },
     })
     return data.questions
+  },
+  async adminSearchQuestions(q: string): Promise<AdminQuestionSearch> {
+    return request<AdminQuestionSearch>(`/api/admin/questions/search?q=${encodeURIComponent(q)}`)
   },
   async adminUpsertQuestion(draft: Record<string, unknown>): Promise<Question> {
     const data = await request<{ question: Question }>('/api/admin/questions', {

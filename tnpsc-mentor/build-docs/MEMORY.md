@@ -60,3 +60,5 @@ Long-form history lives in Claude memory + `docs/`. This file records decisions 
 ## Question keyword search (2026-12-02)
 - User: public archive search for everyone; in-app search for admins only. Match question + all options + year + exam. PYQ only, no CA.
 - Wrong options also match a keyword, so stem/answer hits rank above option-only hits (my mitigation, flagged to user).
+- Public index is ONE bilingual file (not per-language): 866 KB gzip measured, removes language guessing. Header gets a search icon, not a box (no room).
+- Admin search uses the service-role client behind requireAdmin (students have no SELECT on correct_answer) and includes hidden rows.
