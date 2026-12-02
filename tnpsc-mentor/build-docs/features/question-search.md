@@ -1,4 +1,4 @@
-# Feature: Keyword search on the question archive (2026-12-02) — public archive LIVE 2026-12-02 (8c3e124, built on the VPS); admin in-app search BUILT 2026-12-02 (needs server + web deploy; Android via OTA)
+# Feature: Keyword search on the question archive (2026-12-02) — public archive LIVE 2026-12-02 (8c3e124, built on the VPS); admin in-app search LIVE on web 2026-12-02 (b37e03a, deploy.sh); Android app needs an OTA bundle
 
 ## Purpose
 A student types a keyword ("Vaikom", "Article 356", "வைக்கம்") on any archive page and gets a list of every matching previous-year question with its exam and year, plus a per-year count ("2019 ×2, 2022 ×1"), so they can see how often a topic is asked and open each question.
@@ -63,3 +63,4 @@ A student types a keyword ("Vaikom", "Article 356", "வைக்கம்") on 
 - Route: light columns paged 1,000 at a time (up to 10,000) give exact counts and ranking; then `select *` for the top 200 ids. Service-role client because `authenticated` has no SELECT on correct_answer; `requireAdmin` is the gate.
 - Page `/admin/question-search` (role admin), query in `?q=`. `AdminQuestionRow` was moved out of AdminQuestionsPage into components/Admin so both pages share edit / show-hide / delete.
 - No DB migration.
+- Deployed 2026-12-02 via deploy/deploy.sh (b37e03a). Live: anonymous call -> 401, route in server dist, page chunk served. Not checked live with a real admin login (needs the user). Android admins get it only after the next OTA bundle.
