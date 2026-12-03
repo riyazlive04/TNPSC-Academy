@@ -50,6 +50,7 @@ const CSS = `<style>
 .pq-verdict.bad{color:#C0392B}
 .pq-score{background:var(--card);border:2px solid var(--brand);border-radius:var(--r-card);padding:18px;margin:0 0 16px;text-align:center}
 .pq-score b{display:block;font-size:34px;color:var(--brand);font-family:'Plus Jakarta Sans',sans-serif}
+.pq-src{display:inline-block;margin:0 0 8px;padding:2px 10px;border-radius:999px;background:var(--brand-soft,#efeafe);color:var(--brand);font-size:12px;font-weight:600}
 .pq-saved{margin:8px 0 0;font-size:13px;color:var(--ink2)}
 .pq-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 20px}
 .pq-slides{display:grid;gap:14px;margin:18px 0}
@@ -111,6 +112,7 @@ function render(t){
     var fs=el('fieldset','pq-q');fs.id='q'+q.n;
     var lg=el('legend'),w=el('div');lg.appendChild(el('span',null,q.n+'.'));
     w.appendChild(stem(q.en.stem.slice(0,1),'en'));w.appendChild(stem(q.ta.stem.slice(0,1),'ta'));lg.appendChild(w);fs.appendChild(lg);
+    if(q.source)fs.appendChild(el('p','pq-src',q.source));
     if(q.en.stem.length>1)fs.appendChild(stem(q.en.stem.slice(1),'en'));
     if(q.ta.stem.length>1)fs.appendChild(stem(q.ta.stem.slice(1),'ta'));
     ['A','B','C','D'].forEach(function(k){
@@ -136,7 +138,7 @@ function grade(form,qs,acts){
       if(lab.dataset.k===q.answer)lab.classList.add('ok');else if(lab.dataset.k===got)lab.classList.add('bad');});
     fs.appendChild(got===q.answer?pair('p','Correct','சரி','pq-verdict ok')
       :pair('p',(got?'Wrong':'Not answered')+'. Correct answer: '+q.answer,(got?'தவறு':'விடையளிக்கவில்லை')+'. சரியான விடை: '+q.answer,'pq-verdict bad'));
-    var ex=el('div','pq-exp');ex.appendChild(pair('p',q.en.explanation,q.ta.explanation));fs.appendChild(ex);});
+    if(q.en.explanation){var ex=el('div','pq-exp');ex.appendChild(pair('p',q.en.explanation,q.ta.explanation));fs.appendChild(ex);}});
   var s=el('div','pq-score');s.appendChild(el('b',null,score+' / '+qs.length));
   s.appendChild(pair('span','Your score','உங்கள் மதிப்பெண்'));box.insertBefore(s,box.firstChild);
   acts.textContent='';var again=el('button','btn btn-ghost btn-lg');again.type='button';
@@ -162,18 +164,22 @@ function save(form,qs,s){
 function quizPage(t) {
   const path = quizPath(t.slug)
   const n = t.questions.length
+  const hasExp = t.questions.every((q) => q.en.explanation)
   return page({
     title: `${t.title}: TNPSC Practice MCQ (${n} Questions) | TNPSC Mentors`,
-    description: `Free TNPSC practice quiz on ${t.title}: ${n} exam-style questions in English and Tamil, with answers and explanations. Log in with a free account to attempt it.`,
+    description: `Free TNPSC practice quiz on ${t.title}: ${n} exam-style questions in English and Tamil, with answers${hasExp ? ' and explanations' : ''}. Log in with a free account to attempt it.`,
     path,
     crumbs: [HOME, { name: `${t.title}: Practice MCQ`, path }],
     body: `${CSS}
 <section class="hero">
 <p class="eyebrow">${both(`Free practice quiz · ${n} questions`, `இலவசப் பயிற்சி · ${n} வினாக்கள்`)}</p>
 <h1>${en(esc(`${t.title}: Practice MCQ`))}${ta(esc(`${t.title_ta}: பயிற்சி வினாக்கள்`))}</h1>
-<p class="lede">${both(
+<p class="lede">${hasExp ? both(
       'TNPSC-style questions in English and Tamil: statements, match the following, assertion-reason and chronology. Answer all, submit, then see your score with an explanation for every question.',
       'ஆங்கிலம் மற்றும் தமிழில் TNPSC பாணி வினாக்கள்: கூற்றுகள், பொருத்துக, கூற்று-காரணம், காலவரிசை. அனைத்துக்கும் விடையளித்து சமர்ப்பித்தால், ஒவ்வொரு வினாவுக்கும் விளக்கத்துடன் மதிப்பெண் கிடைக்கும்.',
+    ) : both(
+      'TNPSC-style questions in English and Tamil, many from past TNPSC exams. Answer all, submit, then see your score and the correct answer for every question.',
+      'ஆங்கிலம் மற்றும் தமிழில் TNPSC பாணி வினாக்கள், பல முந்தைய TNPSC தேர்வுகளிலிருந்து. அனைத்துக்கும் விடையளித்து சமர்ப்பித்தால், ஒவ்வொரு வினாவுக்கும் சரியான விடையுடன் மதிப்பெண் கிடைக்கும்.',
     )}</p>
 </section>
 ${gate(path, 'quiz')}
@@ -238,7 +244,11 @@ for (const f of topics) {
   const t = JSON.parse(readFileSync(join(CONTENT, f), 'utf8'))
   for (const [path, html] of [[quizPath(t.slug), quizPage(t)], [notesPath(t.slug), notesPage(t)]]) {
     // The questions must never ship in the public page.
-    if (t.questions.some((q) => html.includes(q.en.explanation))) throw new Error(`${path}: an explanation leaked into the page`)
+    for (const q of t.questions) {
+      for (const secret of [q.en.stem[0], q.ta.stem[0], q.en.explanation].filter(Boolean)) {
+        if (html.includes(esc(secret)) || html.includes(secret)) throw new Error(`${path}: Q${q.n} leaked into the page`)
+      }
+    }
     const dir = join(ROOT, 'public', path.slice(1))
     mkdirSync(dir, { recursive: true })
     writeFileSync(join(dir, 'index.html'), html)

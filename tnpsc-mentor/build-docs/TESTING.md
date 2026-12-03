@@ -193,3 +193,7 @@ Not covered by automated tests: the unlock endpoint's DB path (route handlers ha
 - server vitest 80/80 (new: gradePractice scores right/wrong/unanswered; ignores padded, invalid, non-object answers). tsc clean.
 - Page scripts parse (5). Prod insert of the exact row dry-run in a rolled-back transaction: OK.
 - Local DB env is dead (Cloud), so the end-to-end save was checked live after deploy.
+
+## practice-pages: Bhagat Singh (2026-12-03)
+- Parser: 17/17 answers match the docx's own answer key; Ambedkar re-parse identical to the committed JSON (regression).
+- Build leak check widened to stems (EN+TA) + explanations; passes for both topics. server vitest 89/89.

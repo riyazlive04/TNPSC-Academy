@@ -27,10 +27,15 @@ ROOT = Path(__file__).resolve().parents[2]
 PREVIEW = 3
 
 Q_START = re.compile(r'^(\d+)\.\s+(.*)$')
-OPT = re.compile(r'^([A-D])\)\s*(.*)$')
+OPT = re.compile(r'^([A-D])[.)]\s*(.*)$')
+OPT_SPLIT = re.compile(r'\t+|\s+(?=[B-D][.)]\s)')  # "A. x<TAB>B. y" or "C. x D. y" on one line
 ANS = re.compile(r'^(?:Answer|விடை|பதில்)\s*:\s*([A-D])\b')
 EXP = re.compile(r'^(?:Explanation|விளக்கம்)\s*:\s*(.*)$')
 INLINE_A = re.compile(r'\s+A\)\s+')  # "stem? A) first option" on one line
+SOURCE = re.compile(r'^[A-Za-z0-9 (),.]{2,60}\s(?:19|20)\d\d$')  # "Group 4 2022": the exam a question was asked in
+TAMIL = re.compile(r'[஀-௿]')
+KEY_START = re.compile(r'^answer key\b', re.I)
+KEY_PAIR = re.compile(r'(\d+)\.\s*([A-D])\b')
 
 
 def plain_dashes(text):
@@ -43,50 +48,72 @@ def blank():
 
 
 def parse_quiz(path):
+    """Two layouts are read: per-language Answer/விடை + Explanation/விளக்கம் (Ambedkar), or one shared
+    "Answer:" after the Tamil block, no explanations, "A." options two to a line and an exam-source line
+    under the English stem (Bhagat Singh). A trailing "Answer key" list is cross-checked, not parsed as questions."""
     lines = [plain_dashes(p.text.rstrip()) for p in docx.Document(path).paragraphs]
-    qs, q, lang = [], None, None
+    qs, q, lang, key = [], None, None, {}
     for raw in lines:
         line = raw.strip(' ')
         if not line.strip():
             continue
+        if KEY_START.match(line):
+            key = {}
+            lang = 'key'
+            continue
+        if lang == 'key':
+            key.update({int(n): a for n, a in KEY_PAIR.findall(line)})
+            continue
         m = Q_START.match(line)
-        if m and (q is None or q['ta']['explanation'] is not None):
-            q = {'n': int(m.group(1)), 'en': blank(), 'ta': blank()}
+        if m and (q is None or q['ta']['answer'] is not None):
+            q = {'n': int(m.group(1)), 'source': None, 'en': blank(), 'ta': blank()}
             qs.append(q)
             lang = 'en'
             q['en']['stem'].append(m.group(2).strip())
             continue
         if q is None:
             continue  # title lines above question 1
+        if lang == 'en' and len(q['en']['options']) == 4 and TAMIL.search(line):
+            lang = 'ta'  # first Tamil line once the English options are in
         side = q[lang]
-        if lang == 'en' and side['explanation'] is not None:
-            lang, side = 'ta', q['ta']  # first line after the English explanation
-        if (m := OPT.match(line)):
-            side['options'][m.group(1)] = m.group(2).strip()
-        elif (m := ANS.match(line)):
+        if (m := ANS.match(line)):
             side['answer'] = m.group(1)
         elif (m := EXP.match(line)):
             side['explanation'] = m.group(1).strip()
+        elif OPT.match(line):
+            for part in OPT_SPLIT.split(line):
+                if part.strip():
+                    m = OPT.match(part.strip())
+                    assert m, f"Q{q['n']} {lang}: cannot read option line {line!r}"
+                    side['options'][m.group(1)] = m.group(2).strip()
         elif not side['options'] and INLINE_A.search(line):
             stem, first = INLINE_A.split(line, maxsplit=1)
             side['stem'].append(stem.strip())
             side['options']['A'] = first.strip()
+        elif lang == 'en' and len(side['stem']) == 1 and q['source'] is None and SOURCE.match(line):
+            q['source'] = line
         else:
             side['stem'].append(line)
 
     for q in qs:
+        if q['en']['answer'] is None:
+            q['en']['answer'] = q['ta']['answer']  # one shared answer line
         for lang in ('en', 'ta'):
             s = q[lang]
             assert s['stem'], f"Q{q['n']} {lang}: no stem"
             assert sorted(s['options']) == list('ABCD'), f"Q{q['n']} {lang}: options {sorted(s['options'])}"
-            assert s['answer'] in 'ABCD', f"Q{q['n']} {lang}: no answer"
-            assert s['explanation'], f"Q{q['n']} {lang}: no explanation"
+            assert s['answer'] and s['answer'] in 'ABCD', f"Q{q['n']} {lang}: no answer"
         assert q['en']['answer'] == q['ta']['answer'], f"Q{q['n']}: English and Tamil answers differ"
+        assert bool(q['en']['explanation']) == bool(q['ta']['explanation']), f"Q{q['n']}: explanation in one language only"
+        if key:
+            assert key.get(q['n']) == q['en']['answer'], f"Q{q['n']}: answer {q['en']['answer']} but the key says {key.get(q['n'])}"
     assert [q['n'] for q in qs] == list(range(1, len(qs) + 1)), 'questions out of order'
+    assert not key or len(key) == len(qs), f'answer key has {len(key)} entries for {len(qs)} questions'
     return [
         {
             'n': q['n'],
             'answer': q['en']['answer'],
+            **({'source': q['source']} if q['source'] else {}),
             **{lang: {k: q[lang][k] for k in ('stem', 'options', 'explanation')} for lang in ('en', 'ta')},
         }
         for q in qs
@@ -98,7 +125,8 @@ def compress_notes(src, out_pdf, preview_dir):
     doc, new = fitz.open(src), fitz.open()
     preview_dir.mkdir(parents=True, exist_ok=True)
     for i, page in enumerate(doc):
-        pix = page.get_pixmap(dpi=144)  # 960x540 pt page -> 1920x1080, the source resolution
+        zoom = 1920 / page.rect.width  # always 1920 px wide, whatever the deck's point size
+        pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom))
         img = Image.open(io.BytesIO(pix.tobytes('png'))).convert('RGB')
         buf = io.BytesIO()
         img.save(buf, 'JPEG', quality=82, optimize=True, progressive=True)

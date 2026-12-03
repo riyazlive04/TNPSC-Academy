@@ -6,6 +6,7 @@
 
 ## 2026-12-01
 - feat(seo-recovery-p2): question pages show the full explanation publicly (+ why each wrong option is wrong), wired to the EN/TA switch. Listing pages 2+ and the 3 questions with no explanation are noindex,follow and out of the sitemap (5,855 -> 5,349 URLs). Generic duplicate stems get "(TNPSC <paper> <year>)" in the title (87 pages). All "explanations free with an account" copy was rewritten to sell timed tests and tracking. verify.mjs now checks that explanations ARE published.
+- feat(practice-pages): Bhagat Singh topic (/practicemcq-bhagat-singh 17 Qs, /notespdf-bhagat-singh 23 pages 9.4 MB); importer reads the second docx layout.
 - feat(practice-pages): quiz attempts on /practicemcq-<slug> are saved as completed test_sessions (history, Insights, streak) via POST /api/practice/:slug/submit; Tamil title spelled as in the notes.
 - feat(practice-pages): /practicemcq-ambedkar quiz + /notespdf-ambedkar notes, login-gated through /api/practice (questions and PDF never in the public HTML); importer + page builder for future topics.
 - fix(seo-auth-links): archive login/register links are bare (?from= added on click), so Google no longer sees ~2,200 unique /login?from= and /register?from= URLs; robots.txt now allows /login and /register so the nginx noindex header can drop the indexed ones. Long dashes removed from the shared page chrome.

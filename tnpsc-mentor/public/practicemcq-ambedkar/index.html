@@ -94,6 +94,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <a href="/tnpsc-group-1-answer-key-2026"><span class="one"><span class="l-en">Answer key</span><span class="l-ta tamil" lang="ta">விடைக்குறிப்பு</span></span></a>
 </nav>
 <div class="head-actions">
+<a class="btn btn-ghost srch" href="/questions/search/" aria-label="Search questions" title="Search questions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg></a>
 <div class="langset" role="group" aria-label="Language / மொழி">
 <button type="button" data-lang-set="">Both</button>
 <button type="button" data-lang-set="en">English</button>
@@ -132,6 +133,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .pq-verdict.bad{color:#C0392B}
 .pq-score{background:var(--card);border:2px solid var(--brand);border-radius:var(--r-card);padding:18px;margin:0 0 16px;text-align:center}
 .pq-score b{display:block;font-size:34px;color:var(--brand);font-family:'Plus Jakarta Sans',sans-serif}
+.pq-src{display:inline-block;margin:0 0 8px;padding:2px 10px;border-radius:999px;background:var(--brand-soft,#efeafe);color:var(--brand);font-size:12px;font-weight:600}
 .pq-saved{margin:8px 0 0;font-size:13px;color:var(--ink2)}
 .pq-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 20px}
 .pq-slides{display:grid;gap:14px;margin:18px 0}
@@ -185,6 +187,7 @@ function render(t){
     var fs=el('fieldset','pq-q');fs.id='q'+q.n;
     var lg=el('legend'),w=el('div');lg.appendChild(el('span',null,q.n+'.'));
     w.appendChild(stem(q.en.stem.slice(0,1),'en'));w.appendChild(stem(q.ta.stem.slice(0,1),'ta'));lg.appendChild(w);fs.appendChild(lg);
+    if(q.source)fs.appendChild(el('p','pq-src',q.source));
     if(q.en.stem.length>1)fs.appendChild(stem(q.en.stem.slice(1),'en'));
     if(q.ta.stem.length>1)fs.appendChild(stem(q.ta.stem.slice(1),'ta'));
     ['A','B','C','D'].forEach(function(k){
@@ -210,7 +213,7 @@ function grade(form,qs,acts){
       if(lab.dataset.k===q.answer)lab.classList.add('ok');else if(lab.dataset.k===got)lab.classList.add('bad');});
     fs.appendChild(got===q.answer?pair('p','Correct','சரி','pq-verdict ok')
       :pair('p',(got?'Wrong':'Not answered')+'. Correct answer: '+q.answer,(got?'தவறு':'விடையளிக்கவில்லை')+'. சரியான விடை: '+q.answer,'pq-verdict bad'));
-    var ex=el('div','pq-exp');ex.appendChild(pair('p',q.en.explanation,q.ta.explanation));fs.appendChild(ex);});
+    if(q.en.explanation){var ex=el('div','pq-exp');ex.appendChild(pair('p',q.en.explanation,q.ta.explanation));fs.appendChild(ex);}});
   var s=el('div','pq-score');s.appendChild(el('b',null,score+' / '+qs.length));
   s.appendChild(pair('span','Your score','உங்கள் மதிப்பெண்'));box.insertBefore(s,box.firstChild);
   acts.textContent='';var again=el('button','btn btn-ghost btn-lg');again.type='button';

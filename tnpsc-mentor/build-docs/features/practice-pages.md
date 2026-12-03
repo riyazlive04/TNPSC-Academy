@@ -15,6 +15,8 @@ Login (free account) is required to attempt the quiz and to download (user, 2026
 - Quiz: answer, Submit (a second press is needed if any are unanswered), then score + right/wrong + explanation; Take it again.
 - Attempts count in the app (2026-12-01): `POST /api/practice/:slug/submit` grades server-side from the topic JSON (`gradePractice`) and inserts a completed `test_sessions` row (category `practice`, subject = topic title) + `increment_activity` + first-test bonus, like the CA daily drill. No `test_answers` (they key on `questions.id`). Shows in Insights totals/trend and the streak. Free: no credit charge.
 
+- Importer reads two docx layouts (2026-12-03): Ambedkar (per-language Answer + Explanation) and Bhagat Singh ("A." options two to a line, one shared Answer after the Tamil, exam-source line, no explanations, trailing answer key cross-checked). Optional `source` shown as a chip; explanation block and "explanations" copy only when the topic has them. Slides rendered at 1920 px wide whatever the deck's point size.
+
 ## Edge cases
 - Signed out / refresh fails -> login gate (also the no-JS view).
 - API error -> a bilingual "could not load" message.

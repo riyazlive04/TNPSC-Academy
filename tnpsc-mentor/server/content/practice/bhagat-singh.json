@@ -1,0 +1,538 @@
+{
+ "slug": "bhagat-singh",
+ "title": "Bhagat Singh",
+ "title_ta": "பகத் சிங்",
+ "pdf_pages": 23,
+ "pdf_bytes": 9448064,
+ "preview_slides": 3,
+ "questions": [
+  {
+   "n": 1,
+   "answer": "D",
+   "source": "AGHS 2021",
+   "en": {
+    "stem": [
+     "Which case led to Bhagat Singh’s death sentence?"
+    ],
+    "options": {
+     "A": "Attempt on Charles Tegart’s life",
+     "B": "Leadership of the HSRA",
+     "C": "Advocacy of socialism and communism",
+     "D": "Lahore Conspiracy Case"
+    },
+    "explanation": null
+   },
+   "ta": {
+    "stem": [
+     "எந்த வழக்கின் காரணமாக பகத் சிங்கிற்கு மரண தண்டனை விதிக்கப்பட்டது?"
+    ],
+    "options": {
+     "A": "சார்லஸ் டெகார்ட் மீது தாக்குதல் முயற்சி",
+     "B": "HSRA அமைப்பிற்குத் தலைமை தாங்கியது",
+     "C": "சோசலிசம் மற்றும் கம்யூனிசக் கொள்கைகளை ஆதரித்தது",
+     "D": "லாகூர் சதி வழக்கு"
+    },
+    "explanation": null
+   }
+  },
+  {
+   "n": 2,
+   "answer": "B",
+   "en": {
+    "stem": [
+     "Who threw bombs in the Central Legislative Assembly in 1929?"
+    ],
+    "options": {
+     "A": "Rajguru and Jai Gopal",
+     "B": "Bhagat Singh and Batukeshwar Dutt",
+     "C": "Udham Singh and Bhagat Singh",
+     "D": "Sukhdev and Yatindranath"
+    },
+    "explanation": null
+   },
+   "ta": {
+    "stem": [
+     "1929-ல் மத்திய சட்டப்பேரவையில் (Central Legislative Assembly) குண்டுகளை வீசியவர்கள் யார்?"
+    ],
+    "options": {
+     "A": "ராஜகுரு மற்றும் ஜெய் கோபால்",
+     "B": "பகத் சிங் மற்றும் பதுகேஷ்வர் தத்",
+     "C": "உத்தம் சிங் மற்றும் பகத் சிங்",
+     "D": "சுகதேவ் மற்றும் யதீந்திரநாத்"
+    },
+    "explanation": null
+   }
+  },
+  {
+   "n": 3,
+   "answer": "A",
+   "source": "Group 4 2022",
+   "en": {
+    "stem": [
+     "Which statements about Bhagat Singh are true?",
+     "(i) He attacked the Chittagong armouries in 1930.",
+     "(ii) He and B.K. Dutt threw a smoke bomb in the Central Legislative Assembly in 1929.",
+     "(iii) He formed the Hindustan Republican Army in 1925."
+    ],
+    "options": {
+     "A": "(ii) only",
+     "B": "(i) and (iii) only",
+     "C": "(i) and (ii) only",
+     "D": "(ii) and (iii) only"
+    },
+    "explanation": null
+   },
+   "ta": {
+    "stem": [
+     "பகத் சிங் குறித்த எந்தக் கூற்றுகள் சரியானவை?",
+     "(i) அவர் 1930-ல் சிட்டகாங் ஆயுதக் கிடங்குகளைத் தாக்கினார்.",
+     "(ii) அவரும் பி.கே. தத்தும் 1929-ல் மத்திய சட்டப்பேரவையில் புகை குண்டு ஒன்றை வீசினர்.",
+     "(iii) அவர் 1925-ல் 'இந்துஸ்தான் குடியரசுக் படையை' (Hindustan Republican Army) உருவாக்கினார்."
+    ],
+    "options": {
+     "A": "(ii) மட்டும்",
+     "B": "(i) மற்றும் (iii) மட்டும்",
+     "C": "(i) மற்றும் (ii) மட்டும்",
+     "D": "(ii) மற்றும் (iii) மட்டும்"
+    },
+    "explanation": null
+   }
+  },
+  {
+   "n": 4,
+   "answer": "D",
+   "source": "CEGS 2022",
+   "en": {
+    "stem": [
+     "Which entries name people executed in Lahore Jail on 23 March 1931 in the Saunders murder case?",
+     "(i) Ram Prasad Bismil and Lala Lajpat Rai",
+     "(ii) Bhagat Singh and Rajguru",
+     "(iii) Roshan Lal, Ram Prasad and Hussainiwala",
+     "(iv) Bhagat Singh, Rajguru and Sukhdev"
+    ],
+    "options": {
+     "A": "(i) only",
+     "B": "(i) and (iii)",
+     "C": "(ii) and (iii)",
+     "D": "(ii) and (iv) only"
+    },
+    "explanation": null
+   },
+   "ta": {
+    "stem": [
+     "சாண்டர்ஸ் கொலை வழக்கில், 1931 மார்ச் 23 அன்று லாகூர் சிறையில் தூக்கிலிடப்பட்டவர்கள் யார்?",
+     "(i) ராம் பிரசாத் பிஸ்மில் மற்றும் லாலா லஜபதி ராய்",
+     "(ii) பகத் சிங் மற்றும் ராஜகுரு",
+     "(iii) ரோஷன் லால், ராம் பிரசாத் மற்றும் ஹுசைனிவாலா",
+     "(iv) பகத் சிங், ராஜகுரு மற்றும் சுகதேவ்"
+    ],
+    "options": {
+     "A": "(i) மட்டும்",
+     "B": "(i) மற்றும் (iii)",
+     "C": "(ii) மற்றும் (iii)",
+     "D": "(ii) மற்றும் (iv) மட்டும்"
+    },
+    "explanation": null
+   }
+  },
+  {
+   "n": 5,
+   "answer": "B",
+   "source": "Jailor 2022",
+   "en": {
+    "stem": [
+     "In which city was Bhagat Singh executed?"
+    ],
+    "options": {
+     "A": "Delhi",
+     "B": "Lahore",
+     "C": "Calcutta",
+     "D": "Chittagong"
+    },
+    "explanation": null
+   },
+   "ta": {
+    "stem": [
+     "பகத் சிங் எந்த நகரத்தில் தூக்கிலிடப்பட்டார்?"
+    ],
+    "options": {
+     "A": "டெல்லி",
+     "B": "லாகூர்",
+     "C": "கல்கத்தா",
+     "D": "சிட்டகாங்"
+    },
+    "explanation": null
+   }
+  },
+  {
+   "n": 6,
+   "answer": "C",
+   "source": "TNPSC 2022",
+   "en": {
+    "stem": [
+     "Which two attributions are incorrect?",
+     "(i) “Go back to the Vedas”: Dayananda Saraswati",
+     "(ii) Swaraj as a birthright: Mahatma Gandhi",
+     "(iii) “Jai Jawan”: Bhagat Singh",
+     "(iv) “Tryst with Destiny”: Jawaharlal Nehru"
+    ],
+    "options": {
+     "A": "(i) and (ii)",
+     "B": "(i) and (iv)",
+     "C": "(ii) and (iii)",
+     "D": "(ii) and (iv)"
+    },
+    "explanation": null
+   },
+   "ta": {
+    "stem": [
+     "கொடுக்கப்பட்டுள்ளவற்றில் தவறானவை எவை?",
+     "(i) “வேதங்களுக்குத் திரும்புங்கள்”: தயானந்த சரஸ்வதி",
+     "(ii) சுயராஜ்யம் எனது பிறப்புரிமை: மகாத்மா காந்தி",
+     "(iii) “ஜெய் ஜவான்”: பகத் சிங்",
+     "(iv) “விதியுடனான சந்திப்பு” (Tryst with Destiny): ஜவஹர்லால் நேரு"
+    ],
+    "options": {
+     "A": "(i) மற்றும் (ii)",
+     "B": "(i) மற்றும் (iv)",
+     "C": "(ii) மற்றும் (iii)",
+     "D": "(ii) மற்றும் (iv)"
+    },
+    "explanation": null
+   }
+  },
+  {
+   "n": 7,
+   "answer": "B",
+   "source": "Road Inspector 2023",
+   "en": {
+    "stem": [
+     "What was Bhagat Singh’s mother’s name?"
+    ],
+    "options": {
+     "A": "Lilavati",
+     "B": "Vidyavati",
+     "C": "Bhuvaneswari",
+     "D": "Lakshmi Kaur"
+    },
+    "explanation": null
+   },
+   "ta": {
+    "stem": [
+     "பகத் சிங்கின் தாயாரின் பெயர் என்ன?"
+    ],
+    "options": {
+     "A": "லீலாவதி",
+     "B": "வித்யாவதி",
+     "C": "புவனேஸ்வரி",
+     "D": "லட்சுமி கௌர்"
+    },
+    "explanation": null
+   }
+  },
+  {
+   "n": 8,
+   "answer": "B",
+   "en": {
+    "stem": [
+     "Which pairs are correctly matched?",
+     "(i) Bhagat Singh: reorganisation of the Hindustan Socialist Republican Association",
+     "(ii) Subhas Chandra Bose: call to give blood in exchange for freedom",
+     "(iii) Sisir Kumar: founder of the Indian National Army",
+     "(iv) Sucheta Kripalani: adviser to the Non-Cooperation Movement"
+    ],
+    "options": {
+     "A": "(i) and (iii)",
+     "B": "(i) and (ii)",
+     "C": "(iii) and (iv)",
+     "D": "(ii) and (iv)"
+    },
+    "explanation": null
+   },
+   "ta": {
+    "stem": [
+     "எந்த இணைகள் சரியாகப் பொருத்தப்பட்டுள்ளன?",
+     "(i) பகத் சிங்: இந்துஸ்தான் சோசலிச குடியரசுக் சங்கத்தை (Hindustan Socialist Republican Association) மறுசீரமைத்தல்",
+     "(ii) சுபாஷ் சந்திர போஸ்: சுதந்திரத்திற்காக இரத்தத்தைத் தருமாறு அழைப்பு விடுத்தல்",
+     "(iii) சிசீர் குமார்: இந்திய தேசிய ராணுவத்தை நிறுவியவர்",
+     "(iv) சுசேதா கிருபளானி: ஒத்துழையாமை இயக்கத்தின் ஆலோசகர்"
+    ],
+    "options": {
+     "A": "(i) மற்றும் (iii)",
+     "B": "(i) மற்றும் (ii)",
+     "C": "(iii) மற்றும் (iv)",
+     "D": "(ii) மற்றும் (iv)"
+    },
+    "explanation": null
+   }
+  },
+  {
+   "n": 9,
+   "answer": "D",
+   "en": {
+    "stem": [
+     "Whose voice helped popularise “Inquilab Zindabad”?"
+    ],
+    "options": {
+     "A": "The Indian people",
+     "B": "Teachers",
+     "C": "Workers",
+     "D": "Bhagat Singh"
+    },
+    "explanation": null
+   },
+   "ta": {
+    "stem": [
+     "யாருடைய குரல்  இன்குலாப் ஜிந்தாபாத் (Inquilab Zindabad) என்ற முழக்கத்தைப் பிரபலப்படுத்த உதவியது?"
+    ],
+    "options": {
+     "A": "இந்திய மக்கள்",
+     "B": "ஆசிரியர்கள்",
+     "C": "தொழிலாளர்கள்",
+     "D": "பகத் சிங்"
+    },
+    "explanation": null
+   }
+  },
+  {
+   "n": 10,
+   "answer": "C",
+   "en": {
+    "stem": [
+     "Which slogan or statement is attributed to the wrong person?"
+    ],
+    "options": {
+     "A": "Return to the Vedas: Dayananda Saraswati",
+     "B": "Condemnation of untouchability as a crime: Mahatma Gandhi",
+     "C": "“Delhi Chalo”: Bhagat Singh",
+     "D": "“Tryst with Destiny”: Jawaharlal Nehru"
+    },
+    "explanation": null
+   },
+   "ta": {
+    "stem": [
+     "எந்த முழக்கம் அல்லது கூற்று தவறான நபருடன் இணைக்கப்பட்டுள்ளது?"
+    ],
+    "options": {
+     "A": "வேதங்களுக்குத் திரும்புங்கள்: தயானந்த சரஸ்வதி",
+     "B": "தீண்டாமையைக் குற்றம் என்று கண்டித்தல்: மகாத்மா காந்தி",
+     "C": "“டெல்லி சலோ” (Delhi Chalo): பகத் சிங்",
+     "D": "“விதியுடனான ஒப்பந்தம்” (Tryst with Destiny): ஜவஹர்லால் நேரு"
+    },
+    "explanation": null
+   }
+  },
+  {
+   "n": 11,
+   "answer": "C",
+   "en": {
+    "stem": [
+     "Who wrote Why I Am an Atheist?"
+    ],
+    "options": {
+     "A": "E.V.R. Periyar",
+     "B": "C.N. Annadurai",
+     "C": "Bhagat Singh",
+     "D": "Rajguru"
+    },
+    "explanation": null
+   },
+   "ta": {
+    "stem": [
+     "நான் ஏன் நாத்திகன்? (Why I Am an Atheist) என்ற நூலை எழுதியவர் யார்?"
+    ],
+    "options": {
+     "A": "ஈ.வெ.ரா. பெரியார்",
+     "B": "சி.என். அண்ணாதுரை",
+     "C": "பகத் சிங்",
+     "D": "ராஜகுரு"
+    },
+    "explanation": null
+   }
+  },
+  {
+   "n": 12,
+   "answer": "A",
+   "source": "Group 3A 2023",
+   "en": {
+    "stem": [
+     "Who founded the Naujawan Bharat Sabha?"
+    ],
+    "options": {
+     "A": "Bhagat Singh",
+     "B": "Subhas Chandra Bose",
+     "C": "Veer Savarkar",
+     "D": "Chandrashekhar Azad"
+    },
+    "explanation": null
+   },
+   "ta": {
+    "stem": [
+     "நவஜவான் பாரத் சபா (Naujawan Bharat Sabha)-வை நிறுவியவர் யார்?"
+    ],
+    "options": {
+     "A": "பகத் சிங்",
+     "B": "சுபாஷ் சந்திர போஸ்",
+     "C": "வீர சாவர்க்கர்",
+     "D": "சந்திரசேகர் ஆசாத்"
+    },
+    "explanation": null
+   }
+  },
+  {
+   "n": 13,
+   "answer": "D",
+   "source": "Combined Technical Services (ITI, Level II) 2025",
+   "en": {
+    "stem": [
+     "Evaluate the assertion and reason below.",
+     "Assertion. Bhagat Singh and Batukeshwar Dutt threw a bomb in Delhi’s Central Legislative Assembly in April 1929.",
+     "Reason. Sir John Simon, who chaired the commission on constitutional reforms, was present in the hall at the time."
+    ],
+    "options": {
+     "A": "Only the assertion is true.",
+     "B": "Both are true, and the reason explains the assertion.",
+     "C": "Only the reason is true.",
+     "D": "Both are true, and the reason fails to explain the assertion."
+    },
+    "explanation": null
+   },
+   "ta": {
+    "stem": [
+     "கீழே கொடுக்கப்பட்டுள்ள கூற்று மற்றும் காரணத்தை மதிப்பீடு செய்யவும்.",
+     "கூற்று: 1929 ஏப்ரல் மாதம், பகத் சிங் மற்றும் பதுகேஷ்வர் தத் ஆகியோர் டெல்லியில் இருந்த மத்திய சட்டப்பேரவையில் (Central Legislative Assembly) குண்டு வீசினர்.",
+     "காரணம்: அரசியலமைப்பு சீர்திருத்தங்களுக்கான ஆணையத்திற்குத் தலைமை தாங்கிய சர் ஜான் சைமன், அந்த நேரத்தில் அவையில் இருந்தார்."
+    ],
+    "options": {
+     "A": "கூற்று மட்டுமே சரியானது.",
+     "B": "கூற்று மற்றும் காரணம் ஆகிய இரண்டும் சரியானவை; மேலும் காரணம் கூற்றை விளக்குகிறது.",
+     "C": "காரணம் மட்டுமே சரியானது.",
+     "D": "இரண்டும் சரி, ஆனால் கொடுக்கப்பட்ட காரணம் கூற்றை விளக்கவில்லை."
+    },
+    "explanation": null
+   }
+  },
+  {
+   "n": 14,
+   "answer": "A",
+   "source": "Fishery Department 2023",
+   "en": {
+    "stem": [
+     "Who argued that peasants must free themselves from foreign rule and from the domination of landlords and capitalists?"
+    ],
+    "options": {
+     "A": "Bhagat Singh",
+     "B": "Rajguru",
+     "C": "Sukhdev",
+     "D": "Surya Sen"
+    },
+    "explanation": null
+   },
+   "ta": {
+    "stem": [
+     "விவசாயிகள் தங்களை அந்நிய ஆட்சியிலிருந்தும், நிலப்பிரபுக்கள் மற்றும் முதலாளிகளின் ஆதிக்கத்திலிருந்தும் விடுவித்துக் கொள்ள வேண்டும் என்று வாதிட்டவர் யார்?"
+    ],
+    "options": {
+     "A": "பகத் சிங்",
+     "B": "ராஜகுரு",
+     "C": "சுகதேவ்",
+     "D": "சூர்யா சென்"
+    },
+    "explanation": null
+   }
+  },
+  {
+   "n": 15,
+   "answer": "D",
+   "en": {
+    "stem": [
+     "Name the person who threw a bomb along with Bhagat Singh on the Central assembly in Delhi?"
+    ],
+    "options": {
+     "A": "Sukh Dev",
+     "B": "Rajguru",
+     "C": "SohanSingh",
+     "D": "Batukeshwar Dutt"
+    },
+    "explanation": null
+   },
+   "ta": {
+    "stem": [
+     "டெல்லியில் உள்ள மத்திய சட்டமன்றத்தில் பகத் சிங்குடன் சேர்ந்து புகை குண்டு வீசிய நபர் யார்?"
+    ],
+    "options": {
+     "A": "சுகதேவ்",
+     "B": "ராஜகுரு",
+     "C": "சோகன் சிங்",
+     "D": "பதுகேஷ்வர் தத்"
+    },
+    "explanation": null
+   }
+  },
+  {
+   "n": 16,
+   "answer": "B",
+   "en": {
+    "stem": [
+     "Reason and Assertion Type.",
+     "Assertion [A] : On April 8, 1929 C.E. revolutionaries Bhagat Singh and Batukeshwar Dutt threw bombs into the Central Legislative Assembly.",
+     "Reason [R] : Bhaghat Singh and B.K. Dutt were against the passage of the Public Safety Bill and the Trade Disputes Bill."
+    ],
+    "options": {
+     "A": "[A] is true but [R] is false",
+     "B": "Both [A] and [R] are true and [R] is the correct explanation of [A]",
+     "C": "[A] is false and [R] is true",
+     "D": "Both [A] and [R] are true, but [R] is not the correct explanation of [A]"
+    },
+    "explanation": null
+   },
+   "ta": {
+    "stem": [
+     "கூற்று [A] : 1929-ஆம் ஆண்டு ஏப்ரல் 8-ஆம் தேதி, புரட்சியாளர்களான பகத் சிங் மற்றும் பதுகேஷ்வர் தத் ஆகியோர் மத்திய சட்டப்பேரவையில் (Central Legislative Assembly) குண்டுகளை வீசினர்.",
+     "காரணம் [R] : பொதுப் பாதுகாப்பு மசோதா (Public Safety Bill) மற்றும் தொழில் தகராறு மசோதா (Trade Disputes Bill) நிறைவேற்றப்படுவதை பகத் சிங் மற்றும் பி.கே. தத் ஆகியோர் எதிர்த்தனர்."
+    ],
+    "options": {
+     "A": "[A] சரி, ஆனால் [R] தவறு",
+     "B": "[A] மற்றும் [R] ஆகிய இரண்டும் சரி; மேலும் [R] என்பது [A]-விற்கான சரியான விளக்கமாகும்",
+     "C": "[A] தவறு, ஆனால் [R] சரி",
+     "D": "[A] மற்றும் [R] ஆகிய இரண்டும் சரி, ஆனால் [R] என்பது [A]-விற்கான சரியான விளக்கம் அல்ல"
+    },
+    "explanation": null
+   }
+  },
+  {
+   "n": 17,
+   "answer": "A",
+   "en": {
+    "stem": [
+     "Which of the following statements about Bhagat Singh are true?",
+     "(i)In 1930, Bhagat Singh attacked the Chittagong armouries",
+     "(ii)In 1929, Bhagat Singh and B.K. Dutt threw a smoke bomb inside the Central Legislative Assembly Hall",
+     "(iii)In 1925, Bhagat Singh formed Hindustan Republican Army"
+    ],
+    "options": {
+     "A": "(ii) only",
+     "B": "(i) and (iii) only",
+     "C": "(i) and (ii) only",
+     "D": "(ii) and (iii) only"
+    },
+    "explanation": null
+   },
+   "ta": {
+    "stem": [
+     "பகத் சிங் குறித்த பின்வரும் கூற்றுகளில் எது/எவை சரியானவை?",
+     "(i) 1930-இல், பகத் சிங் சிட்டகாங் ஆயுதக் கிடங்குகளைத் தாக்கினார்",
+     "(ii) 1929-இல், பகத் சிங் மற்றும் பி.கே. தத் ஆகியோர் மத்திய சட்டப்பேரவை மண்டபத்திற்குள் புகை குண்டு ஒன்றை வீசினர்",
+     "(iii) 1925-இல், பகத் சிங் 'இந்துஸ்தான் குடியரசுக் படையை' (Hindustan Republican Army) உருவாக்கினார்"
+    ],
+    "options": {
+     "A": "(ii) மட்டும்",
+     "B": "(i) மற்றும் (iii) மட்டும்",
+     "C": "(i) மற்றும் (ii) மட்டும்",
+     "D": "(ii) மற்றும் (iii) மட்டும்"
+    },
+    "explanation": null
+   }
+  }
+ ]
+}
