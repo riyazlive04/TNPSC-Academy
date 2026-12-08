@@ -232,7 +232,7 @@ ${gate(path, 'notes')}
 <div class="pq-slides">
 ${slides}
 </div>
-<a class="pq-next" href="${quizPath(t.slug)}">${both(`Test yourself: ${t.title} practice MCQ →`, `உங்களைச் சோதியுங்கள்: ${t.title_ta} பயிற்சி வினாக்கள் →`)}</a>
+${t.questions.length ? `<a class="pq-next" href="${quizPath(t.slug)}">${both(`Test yourself: ${t.title} practice MCQ →`, `உங்களைச் சோதியுங்கள்: ${t.title_ta} பயிற்சி வினாக்கள் →`)}</a>` : ''}
 ${session(t.slug, NOTES_RUN)}`,
   })
 }
@@ -242,7 +242,8 @@ ${session(t.slug, NOTES_RUN)}`,
 const topics = readdirSync(CONTENT).filter((f) => f.endsWith('.json'))
 for (const f of topics) {
   const t = JSON.parse(readFileSync(join(CONTENT, f), 'utf8'))
-  for (const [path, html] of [[quizPath(t.slug), quizPage(t)], [notesPath(t.slug), notesPage(t)]]) {
+  const pages = t.questions.length ? [[quizPath(t.slug), quizPage(t)]] : [] // notes-only topics have no quiz page
+  for (const [path, html] of [...pages, [notesPath(t.slug), notesPage(t)]]) {
     // The questions must never ship in the public page.
     for (const q of t.questions) {
       for (const secret of [q.en.stem[0], q.ta.stem[0], q.en.explanation].filter(Boolean)) {

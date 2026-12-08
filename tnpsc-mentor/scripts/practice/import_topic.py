@@ -142,7 +142,7 @@ def compress_notes(src, out_pdf, preview_dir):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--slug', required=True)
-    ap.add_argument('--quiz', required=True)
+    ap.add_argument('--quiz', help='omit for a notes-only topic')
     ap.add_argument('--notes', required=True)
     ap.add_argument('--title', required=True)
     ap.add_argument('--title-ta', required=True)
@@ -151,7 +151,7 @@ def main():
 
     content = ROOT / 'server/content/practice'
     content.mkdir(parents=True, exist_ok=True)
-    questions = parse_quiz(a.quiz)
+    questions = parse_quiz(a.quiz) if a.quiz else []
     pdf = content / f'{a.slug}.pdf'
     pages = compress_notes(a.notes, pdf, ROOT / f'public/notespdf-{a.slug}')
     data = {
