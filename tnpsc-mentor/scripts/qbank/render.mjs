@@ -420,9 +420,39 @@ html.lang-asking{overflow:hidden}
 @media (max-width:420px){.brand .nm{display:none}}
 .mainnav{display:none;align-items:center;gap:2px}
 @media (min-width:980px){.mainnav{display:flex}}
-.mainnav a{padding:8px 12px;border-radius:10px;font-family:'Plus Jakarta Sans','Anek Tamil',sans-serif;
-  font-size:14.5px;font-weight:700;color:var(--ink)}
-.mainnav a:hover{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.mainnav>a,.mainnav summary{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;
+  border-radius:10px;font-family:'Plus Jakarta Sans','Anek Tamil',sans-serif;
+  font-size:14.5px;font-weight:700;color:var(--ink);cursor:pointer;white-space:nowrap}
+.mainnav>a:hover,.mainnav summary:hover,.dd[open]>summary{background:var(--brand-soft);
+  color:var(--brand-dark);text-decoration:none}
+/* Menus are <details>: they open by click, Enter and Space, and work with JS off. */
+.dd{position:relative}
+.dd>summary,.mnav>summary{list-style:none}
+.dd>summary::-webkit-details-marker,.mnav>summary::-webkit-details-marker{display:none}
+.dd>summary::after{content:'';width:6px;height:6px;border-right:2px solid currentColor;
+  border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.dd-panel{position:absolute;top:calc(100% + 6px);left:0;z-index:40;min-width:250px;
+  display:grid;gap:2px;padding:6px;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;box-shadow:0 18px 40px rgb(34 30 58 / .14)}
+.dd-panel.wide{grid-template-columns:1fr 1fr;min-width:480px}
+.dd-panel a,.mnav-panel a{display:block;padding:9px 12px;border-radius:9px;color:var(--ink);
+  font-size:14px;font-weight:600;line-height:1.35}
+.dd-panel a:hover,.mnav-panel a:hover{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+/* Phone / tablet: one Menu button, the same lists as an accordion-like sheet. */
+.mnav{display:block}
+@media (min-width:980px){.mnav{display:none}}
+.mnav>summary{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.mnav[open]>summary{background:var(--brand-soft);color:var(--brand-dark)}
+.mnav>summary svg{width:20px;height:20px}
+/* Absolute to the sticky header (its backdrop-filter would trap position:fixed anyway). */
+.mnav-panel{position:absolute;left:0;right:0;top:100%;z-index:40;
+  max-height:calc(100vh - var(--mnav-top,var(--head-h)));max-height:calc(100dvh - var(--mnav-top,var(--head-h)));
+  overflow-y:auto;box-shadow:0 18px 30px rgb(34 30 58 / .12);background:var(--card);border-top:1px solid var(--line);padding:12px 16px 32px}
+.mnav-panel .mh{margin:14px 0 4px;padding:0 12px;font-size:12px;font-weight:800;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.mnav-panel .mh:first-child{margin-top:0}
+.mnav-panel .ml{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2px}
 .head-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .head-actions .btn{padding:9px 15px;font-size:13.5px}
 @media (max-width:639px){.head-actions .btn:not(.login):not(.srch){display:none}}
@@ -435,7 +465,7 @@ html.lang-asking{overflow:hidden}
   .head-actions{gap:4px}
   .brand img{height:30px;width:30px}
   .langset button{padding:6px 7px}
-  .head-actions .srch{padding:7px 8px}
+  .head-actions .srch{display:none} /* the Menu button takes its place and lists Search */
   .head-actions .login{padding:9px 9px}
 }
 /* Tamil labels are ~2x wider: at 320px the logo is the only thing that can give way. */
@@ -473,10 +503,13 @@ html.lang-asking{overflow:hidden}
 .crumbs .here{background:var(--brand-soft);border-color:transparent;color:var(--brand-dark);
   font-weight:600;max-width:min(100%,32ch)}
 
-/* ── Layout: content + sidebar, the answer-key pages' grid ───────────────── */
+/* ── Layout: sidebar on the LEFT of the content (user, 2026-12-23) ─────────
+   The aside stays after the main column in the DOM, so a phone (stacked) and
+   a screen reader still get the content first; only the desktop grid moves it. */
 .layout{padding:8px 0 40px}
 @media (min-width:1024px){
-  .layout{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:start}
+  .layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:40px;align-items:start}
+  .layout .col-side{order:-1}
 }
 .col-main{min-width:0}
 .col-side{margin-top:32px;min-width:0}
@@ -488,22 +521,6 @@ html.lang-asking{overflow:hidden}
 .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
   clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 
-.herobanner{display:none}
-@media (min-width:700px){
-  html:not([data-lang="ta"]) .herobanner{
-    display:block;margin:18px 0 6px;border-radius:var(--r-hero);overflow:hidden;
-    aspect-ratio:1774/887;background:var(--brand-soft) center/cover no-repeat;
-    background-image:image-set(url("hero-1200.webp") 1x, url("hero-1774.webp") 2x);
-    box-shadow:var(--shadow-soft)}
-  /* Older Safari/Chromium without image-set() take the JPEG. */
-  @supports not (background-image:image-set(url("x.webp") 1x)){
-    html:not([data-lang="ta"]) .herobanner{background-image:url("hero-1200.jpg")}
-  }
-  /* The banner already says all of this — keep it in the DOM, drop it visually. */
-  html:not([data-lang="ta"]) .hero-text{position:absolute;width:1px;height:1px;
-    margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);
-    white-space:nowrap;border:0}
-}
 .hero{padding:22px 0 6px}
 .hero h1{font-size:clamp(23px,4.2vw,34px);line-height:1.28;margin:12px 0 10px}
 .hero .lede{color:var(--ink2);font-size:16.5px;margin:0 0 18px;max-width:62ch}
@@ -920,9 +937,55 @@ footer.site .shell{padding-top:40px;padding-bottom:40px}
   display:grid;place-items:center;color:var(--ink2);font-size:15px}
 .socials a:hover{border-color:rgb(110 79 232 / .4);background:var(--brand-soft);
   color:var(--brand-dark);text-decoration:none}
-.foot-links{margin:28px 0 0;padding:24px 0 0;border-top:1px solid var(--line);
-  display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px}
-.foot-links a{color:var(--ink2)}
+.foot-cols{margin:28px 0 0;padding:24px 0 0;border-top:1px solid var(--line);
+  display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.foot-cols p{margin:0 0 8px;font-family:'Plus Jakarta Sans','Anek Tamil',sans-serif;
+  font-size:14px;font-weight:800;color:var(--ink)}
+.foot-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13.5px}
+.foot-cols a{color:var(--ink2)}
+
+/* ── Home page (/) ───────────────────────────────────────────────────────── */
+.home-hero{background:linear-gradient(135deg,#2A1B5C 0%,#3E2A85 100%);color:#fff}
+.home-hero .shell{display:flex;flex-wrap:wrap;gap:32px;align-items:center;padding-top:44px;padding-bottom:44px}
+.hh-text{flex:999 1 480px;min-width:0}
+.hh-text .eyebrow{background:rgb(255 255 255 / .12);color:#E4DEFA}
+.hh-text h1{color:#fff;font-size:clamp(28px,5vw,46px);line-height:1.12;margin:16px 0 12px;font-weight:800}
+.hh-text h1 .sub{display:block;margin-top:10px;font-size:clamp(17px,2.4vw,22px);line-height:1.35;
+  font-weight:700;color:#F2B84B;letter-spacing:-.01em}
+.hh-text .lede{color:#E4DEFA;font-size:17px;max-width:60ch;margin:0}
+.hh-text .hero-cta .btn-gold{background:#F2B84B;color:#2B1D00}
+.hh-text .hero-cta .btn-gold:hover{filter:brightness(1.06)}
+.hh-text .hero-cta .btn-line{border-color:rgb(255 255 255 / .7);color:#fff;background:none}
+.hh-text .hero-cta .btn-line:hover{background:rgb(255 255 255 / .1)}
+.hh-card{flex:1 1 300px;min-width:0;background:#fff;color:var(--ink);border-radius:var(--r-card);
+  padding:20px 22px;box-shadow:0 18px 40px rgb(20 10 60 / .35)}
+.hh-card>p{margin:0 0 10px;font-family:'Plus Jakarta Sans','Anek Tamil',sans-serif;font-weight:800;font-size:16px}
+.hh-card ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:14.5px}
+.hh-card li{display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+.hh-card li::before{content:'';flex:0 0 18px;height:18px;margin-top:2px;border-radius:6px;
+  background:var(--correct-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23047857' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E") center/12px no-repeat}
+.home-stats{background:var(--card);border-bottom:1px solid var(--line)}
+.home-stats ul{list-style:none;margin:0 auto;padding-top:16px;padding-bottom:16px;display:flex;flex-wrap:wrap;gap:10px 36px}
+.home-stats li{display:flex;align-items:baseline;gap:8px;font-size:14px;color:var(--ink2)}
+.home-stats b{font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:#3E2A85}
+.boxes{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));margin:0;padding:0;list-style:none}
+.boxes>li{display:flex}
+.box{flex:1;display:flex;flex-direction:column;gap:8px;background:var(--card);border:1.5px solid var(--line);
+  border-radius:var(--r-tile);padding:20px;color:var(--ink);transition:border-color .2s ease,box-shadow .2s ease}
+a.box:hover{border-color:var(--brand);box-shadow:var(--shadow-soft);text-decoration:none;color:var(--ink)}
+.box .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand-deep)}
+.box .ico svg{width:24px;height:24px}
+.box b{font-family:'Plus Jakarta Sans','Anek Tamil',sans-serif;font-size:18px;font-weight:800;line-height:1.3}
+.box span.d{font-size:14px;color:var(--ink2);line-height:1.5}
+.box .go{margin-top:auto;padding-top:6px;font-weight:700;font-size:14px;color:var(--brand)}
+.about{margin:44px 0 0;background:var(--ink);color:#fff;border-radius:var(--r-hero);padding:28px;
+  display:flex;flex-wrap:wrap;gap:24px}
+.about>div{flex:999 1 340px;min-width:0}
+.about>ul{flex:1 1 200px;list-style:none;margin:0;padding:0;display:grid;gap:8px;align-content:start}
+.about h2{color:#fff;margin:0 0 10px;font-size:24px}
+.about p{margin:0;color:#D9D5EA;line-height:1.7}
+.about a{color:#C9BDFB}
+.sidebox.updates a .lbl{font-weight:600}
 .foot-note{margin:18px 0 0;font-size:12.5px;color:var(--ink2);line-height:1.6}
 
 /* ── Sticky mobile bar, like the answer-key pages ────────────────────────── */
@@ -950,6 +1013,63 @@ let footerUnits = ALL_UNITS.filter((u) => u.key !== 'general-studies')
 export function setFooterUnits(units) {
   footerUnits = units
 }
+
+/** The live answer-key pages (SPA routes) and exam notices, newest first. */
+const EXAM_UPDATES = [
+  ['/tnpsc-group-2-answer-key-2026', 'Group 2 / 2A answer key 2026', 'குரூப் 2 / 2A விடைக்குறிப்பு 2026'],
+  ['/tnpsc-group-1-answer-key-2026', 'Group 1 answer key 2026', 'குரூப் 1 விடைக்குறிப்பு 2026'],
+  ['/tnpsc-group-4-answer-key-2026', 'Group 4 answer key 2026', 'குரூப் 4 விடைக்குறிப்பு 2026'],
+  ['/group-4-notification-2026', 'Group 4 notification 2026', 'குரூப் 4 அறிவிப்பு 2026'],
+]
+export const examUpdates = () => EXAM_UPDATES.map(([href, e, t]) => ({ href, label: one(e, t) }))
+
+/** Header menus: [label, labelTa, links]. A null link list is a plain link. */
+function navGroups() {
+  return [
+    ['Past papers', 'வினாத்தாள்கள்', [
+      [`${BASE}/past-papers/`, 'All papers', 'அனைத்து வினாத்தாள்கள்'],
+      [`${BASE}/past-papers/#group-1`, 'Group 1', 'குரூப் 1'],
+      [`${BASE}/past-papers/#group-2`, 'Group 2 / 2A', 'குரூப் 2 / 2A'],
+      [`${BASE}/past-papers/#group-4`, 'Group 4 / VAO', 'குரூப் 4 / VAO'],
+    ]],
+    ['Subjects', 'பாடங்கள்', footerUnits.map((u) => [`${BASE}/${u.key}/`, u.en, u.ta ?? u.en])],
+    ['Current affairs', 'நடப்பு நிகழ்வுகள்', CA_PATH],
+    ['Answer keys', 'விடைக்குறிப்பு', EXAM_UPDATES],
+    ['Mock tests', 'மாதிரித் தேர்வுகள்', APP_ENTRY],
+  ]
+}
+
+const links = (list) => list.map(([h, e, t]) => `<a href="${esc(h)}">${one(e, t)}</a>`).join('')
+
+function mainNav() {
+  const items = navGroups().map(([e, t, l]) =>
+    typeof l === 'string'
+      ? `<a href="${esc(l)}">${one(e, t)}</a>`
+      : `<details class="dd"><summary>${one(e, t)}</summary><div class="dd-panel${l.length > 6 ? ' wide' : ''}">${links(l)}</div></details>`,
+  )
+  return `<nav class="mainnav" aria-label="Main">${items.join('')}</nav>`
+}
+
+function mobileNav() {
+  const groups = navGroups().map(([e, t, l]) =>
+    typeof l === 'string'
+      ? `<p class="mh">${one(e, t)}</p><div class="ml"><a href="${esc(l)}">${one(e, t)}</a></div>`
+      : `<p class="mh">${one(e, t)}</p><div class="ml">${links(l)}</div>`,
+  )
+  return `<details class="mnav"><summary aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+<nav class="mnav-panel" aria-label="Menu">${groups.join('')}<p class="mh">${one('Search', 'தேடல்')}</p><div class="ml"><a href="${BASE}/search/">${one('Search questions', 'வினாக்களைத் தேடு')}</a></div></nav></details>`
+}
+
+// One menu open at a time; outside click or Esc closes. Without JS the
+// <details> still open and close on their own.
+const NAV_SCRIPT = `<script>(function(){var D=document.querySelectorAll('.dd,.mnav');
+function shut(x){D.forEach(function(d){if(d!==x)d.open=false})}
+D.forEach(function(d){d.addEventListener('toggle',function(){if(d.open){shut(d);
+if(d.classList.contains('mnav')){var h=document.querySelector('.site-head');
+document.documentElement.style.setProperty('--mnav-top',h.getBoundingClientRect().bottom+'px')}}})});
+document.addEventListener('click',function(e){if(!e.target.closest('.dd,.mnav'))shut(null)});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;
+D.forEach(function(d){if(d.open){d.open=false;d.querySelector('summary').focus()}})})})()</script>`
 
 /**
  * The language switch. Three states rather than a two-way toggle, because a
@@ -1237,11 +1357,25 @@ function footer(note = PYQ_NOTE) {
 </div>
 </div>
 </div>
-<nav class="foot-links" aria-label="Subjects">
-<a href="${HUB_PATH}">${one('All questions', 'அனைத்து வினாக்கள்')}</a>
-<a href="${BASE}/past-papers/">${one('Past papers', 'முந்தைய வினாத்தாள்கள்')}</a>
-<a href="${CA_PATH}">${one('Current affairs', 'நடப்பு நிகழ்வுகள்')}</a>
-${footerUnits.map((u) => `<a href="${BASE}/${u.key}/">${esc(u.en)}</a>`).join('')}
+<nav class="foot-cols" aria-label="Site">
+${[
+    ['Practice', 'பயிற்சி', [
+      [HUB_PATH, 'Home', 'முகப்பு'],
+      [`${BASE}/past-papers/`, 'Previous year papers', 'முந்தைய வினாத்தாள்கள்'],
+      [`${BASE}/search/`, 'Search questions', 'வினாக்களைத் தேடு'],
+      [APP_ENTRY, 'Mock tests and test series', 'மாதிரித் தேர்வுகள்'],
+    ]],
+    ['Subjects', 'பாடங்கள்', footerUnits.map((u) => [`${BASE}/${u.key}/`, u.en, u.ta ?? u.en])],
+    ['Current affairs and exams', 'நடப்பு நிகழ்வுகள், தேர்வுகள்', [[CA_PATH, 'Daily current affairs', 'தினசரி நடப்பு நிகழ்வுகள்'], ...EXAM_UPDATES]],
+    [BRAND, BRAND, [
+      [APP_REGISTER, 'Create a free account', 'இலவசக் கணக்கு'],
+      [PLAY_STORE_URL, 'Android app', 'Android செயலி'],
+      ['/privacy', 'Privacy policy', 'தனியுரிமைக் கொள்கை'],
+      ['/refund-policy', 'Refund policy', 'பணத்திருப்பக் கொள்கை'],
+    ]],
+  ]
+    .map(([e, t, l]) => `<div><p>${one(e, t)}</p><ul>${l.map(([h, le, lt]) => `<li><a href="${esc(h)}">${one(le, lt)}</a></li>`).join('')}</ul></div>`)
+    .join('\n')}
 </nav>
 <p class="foot-note">© 2026 ${esc(BRAND)} · ${both(note[0], note[1])}</p>
 </div>
@@ -1340,13 +1474,9 @@ ${INSTALL_BAR}
 <img src="${BASE}/logo-mark.png" alt="" width="36" height="36">
 <span class="nm">TNPSC <b>Mentors</b></span>
 </a>
-<nav class="mainnav" aria-label="Main">
-<a href="${HUB_PATH}">${one('Questions', 'வினாக்கள்')}</a>
-<a href="${BASE}/past-papers/">${one('Past papers', 'வினாத்தாள்கள்')}</a>
-<a href="${CA_PATH}">${one('Current affairs', 'நடப்பு நிகழ்வுகள்')}</a>
-<a href="/tnpsc-group-1-answer-key-2026">${one('Answer key', 'விடைக்குறிப்பு')}</a>
-</nav>
+${mainNav()}
 <div class="head-actions">
+${mobileNav()}
 <a class="btn btn-ghost srch" href="${BASE}/search/" aria-label="Search questions" title="Search questions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg></a>
 ${LANG_SWITCH}
 <a class="btn btn-ghost login" href="${esc(APP_ENTRY)}">${one('Log in', 'உள்நுழை')}</a>
@@ -1362,6 +1492,7 @@ ${crumbs.length
           )
           .join('')}</div>`
       : ''}
+${o.top ?? ''}
 <main class="shell layout">
 <div class="col-main">
 ${o.body}
@@ -1383,6 +1514,7 @@ ${LANG_PROMPT}
     ? one('Unlock all explanations for free', 'எல்லா விளக்கங்களும் இலவசம்')
     : one('Practise as timed tests, free', 'நேரக் கட்டுப்பாட்டுத் தேர்வாக எழுதுங்க, இலவசம்')}</a>
 ${INSTALL_SCRIPT}
+${NAV_SCRIPT}
 ${AUTH_FROM_SCRIPT}
 ${o.body.includes('id="exp-locked"') ? UNLOCK_SCRIPT : ''}
 </body>

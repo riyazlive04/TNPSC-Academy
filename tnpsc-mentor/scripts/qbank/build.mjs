@@ -46,6 +46,7 @@ import {
   CA_STRIP_SSI,
   searchForm,
   SEARCH_SCRIPT,
+  CA_PATH, TELEGRAM_URL, YOUTUBE_URL, PLAY_STORE_URL, examUpdates,
 } from './render.mjs'
 import { indexEntry, EXAMS } from './search.mjs'
 
@@ -498,11 +499,6 @@ for (const f of readdirSync(resolve(ROOT, 'node_modules/katex/dist/fonts')).filt
 for (const f of [
   'logo-mark.png',
   'social.png',
-  // The hub's hero banner: a 1x WebP, a 2x WebP, and a JPEG for browsers
-  // without image-set(). Only ever fetched above 700px — see .herobanner.
-  'hero-1200.webp',
-  'hero-1774.webp',
-  'hero-1200.jpg',
 ]) {
   write(f, readFileSync(resolve(ROOT, 'scripts/qbank/assets', f)))
 }
@@ -752,7 +748,7 @@ function papersByGroup() {
 function paperSections() {
   return papersByGroup()
     .map(
-      (g) => `<h2 class="sec reveal">${both(`TNPSC ${g.label}`, `TNPSC ${g.labelTa}`)}</h2>
+      (g) => `<h2 class="sec reveal" id="${g.label.replace(/^Group (\d).*/, 'group-$1')}">${both(`TNPSC ${g.label}`, `TNPSC ${g.labelTa}`)}</h2>
 <p class="sub">${both(
         `${g.papers.length} papers · ${n(g.papers.reduce((a, p) => a + p.questions.length, 0))} questions`,
         `${g.papers.length} வினாத்தாள்கள் · ${n(g.papers.reduce((a, p) => a + p.questions.length, 0))} வினாக்கள்`,
@@ -796,6 +792,56 @@ const unitTiles = liveUnits
   )
   .join('\n')
 
+const svg = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`
+const ICON = {
+  paper: svg('M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5'),
+  book: svg('M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM8 7h8M8 11h6'),
+  timer: svg('M12 4a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8v5l3 2M9 1h6'),
+  news: svg('M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5'),
+}
+
+/** One "Start practising" box: the whole card is the link. */
+function homeBox(href, icon, [t, tTa], [d, dTa], [go, goTa]) {
+  return `<li><a class="box" href="${esc(href)}"><span class="ico">${icon}</span>
+<b>${both(t, tTa)}</b><span class="d">${both(d, dTa)}</span><span class="go">${one(go, goTa)}</span></a></li>`
+}
+
+/** Full-width hero band + stats strip, above the sidebar/content grid. */
+function homeTop() {
+  const gets = [
+    ['Real past papers and subject-wise practice', 'உண்மையான வினாத்தாள்கள், பாட வாரியான பயிற்சி'],
+    ['Full mock tests and test series', 'முழு மாதிரித் தேர்வுகள், தேர்வுத் தொடர்'],
+    ['Daily current affairs, read and quiz', 'தினசரி நடப்பு நிகழ்வுகள், படிக்க + வினாடி வினா'],
+    ['Every answer explained in Tamil and English', 'ஒவ்வொரு விடைக்கும் தமிழ், ஆங்கில விளக்கம்'],
+  ]
+  return `<section class="home-hero"><div class="shell">
+<div class="hh-text">
+<p class="eyebrow">Group 1 · Group 2 / 2A · Group 4 / VAO</p>
+<h1>${en(`Your one-stop TNPSC preparation<span class="sub">TNPSC previous year question papers with answers, mock tests and daily current affairs</span>`)}${ta(
+    `உங்கள் முழுமையான TNPSC தயாரிப்பு<span class="sub">TNPSC முந்தைய ஆண்டு வினாத்தாள்கள் விடைகளுடன், மாதிரித் தேர்வுகள், தினசரி நடப்பு நிகழ்வுகள்</span>`,
+  )}</h1>
+<p class="lede">${both(
+    `Every question from ${n(paperList.length)} real TNPSC papers with the correct answer and a full explanation. Free to read, no sign-up needed.`,
+    `${n(paperList.length)} உண்மையான TNPSC வினாத்தாள்களின் ஒவ்வொரு வினாவும் சரியான விடை, முழு விளக்கத்துடன். படிக்க இலவசம், கணக்கு தேவையில்லை.`,
+  )}</p>
+<div class="hero-cta">
+<a class="btn btn-lg btn-gold" href="#start">${one('Start free practice', 'இலவசப் பயிற்சி')}</a>
+<a class="btn btn-lg btn-line" href="${BASE}/past-papers/">${one('Browse past papers', 'வினாத்தாள்களைப் பாருங்க')}</a>
+</div>
+</div>
+<div class="hh-card">
+<p>${one('Everything in one place', 'எல்லாம் ஒரே இடத்தில்')}</p>
+<ul>${gets.map(([e, t]) => `<li>${one(e, t)}</li>`).join('')}</ul>
+</div>
+</div></section>
+<div class="home-stats"><ul class="shell">
+<li><b>${n(totalQ)}</b>${one('previous-year questions', 'முந்தைய ஆண்டு வினாக்கள்')}</li>
+<li><b>${n(paperList.length)}</b>${one('TNPSC question papers', 'TNPSC வினாத்தாள்கள்')}</li>
+<li><b>${n(liveUnits.length)}</b>${one('subjects to practise', 'பாடங்கள்')}</li>
+<li><b>${one('Daily', 'தினசரி')}</b>${one('current affairs', 'நடப்பு நிகழ்வுகள்')}</li>
+</ul></div>`
+}
+
 // The hub is the site's home page, so it is written at HUB_PATH ('/') rather
 // than at `${BASE}/`: writePage still lands it on OUT/index.html — the same
 // file nginx serves for `/` — but its canonical, breadcrumb and JSON-LD now
@@ -808,10 +854,15 @@ writePage(
       `${n(totalQ)} questions from the real TNPSC Group 1, Group 2 / 2A and Group 4 papers, each with its ` +
       `correct answer, in Tamil and English. Free to read — ${n(paperList.length)} papers, no sign-up needed.`,
     path: HUB_PATH,
-    crumbs: [HUB],
-    sidebar: [papersBox(), subjectsBox()],
+    // No breadcrumb pill on the home page: the hero band sits right under the header.
+    sidebar: [
+      subjectsBox(),
+      { title: one('Latest exam updates', 'சமீபத்திய தேர்வுச் செய்திகள்'), items: examUpdates() },
+      papersBox(),
+    ],
     sticky: { href: `${BASE}/past-papers/`, label: 'Browse papers', labelTa: 'வினாத்தாள்கள்' },
     faq: FAQ.html,
+    top: homeTop(),
     jsonLd: [
       {
         '@context': 'https://schema.org',
@@ -825,37 +876,26 @@ writePage(
       },
       FAQ.jsonLd,
     ],
-    body: `<div class="herobanner" role="img" aria-label="${esc(
-      `${BRAND} — TNPSC previous year question papers with answers, detailed explanations and insights. ` +
-        `${n(totalQ)} questions, ${n(paperList.length)} papers, ${n(liveUnits.length)} subjects, in Tamil and English.`,
-    )}"></div>
-<section class="hero">
-<div class="hero-text">
-<p class="eyebrow">${both('Free · No sign-up to read', 'இலவசம் · படிக்க கணக்கு தேவையில்லை')}</p>
-<h1>${en('TNPSC previous year question papers, with answers')}${ta(
-      'TNPSC முந்தைய ஆண்டு வினாத்தாள்கள், விடைகளுடன்',
-    )}</h1>
-<p class="lede">${en(
-      `Every question from ${n(paperList.length)} real TNPSC papers, in Tamil and English, with the correct ` +
-        `answer marked. Free to read — pick your exam below, or jump straight to a subject.`,
-    )}${ta(
-      `${n(paperList.length)} உண்மையான TNPSC வினாத்தாள்களின் ஒவ்வொரு வினாவும், தமிழிலும் ஆங்கிலத்திலும், ` +
-        `சரியான விடை குறிக்கப்பட்டு. படிக்க இலவசம் — கீழே உங்கள் தேர்வைத் தேர்ந்தெடுங்க, அல்லது நேரடியாக ஒரு பாடத்துக்குச் செல்லுங்க.`,
+    body: `${searchForm()}
+<h2 class="sec reveal" id="start">${both('Start practising', 'பயிற்சியைத் தொடங்குங்க')}</h2>
+<p class="sub">${both(
+      'Pick one. Every question shows the correct answer and its explanation.',
+      'ஒன்றைத் தேர்ந்தெடுங்க. ஒவ்வொரு வினாவிலும் சரியான விடையும் விளக்கமும் உண்டு.',
     )}</p>
-<ul class="stats">
-<li><b>${n(totalQ)}</b>${one('questions', 'வினாக்கள்')}</li>
-<li><b>${n(paperList.length)}</b>${one('papers', 'வினாத்தாள்கள்')}</li>
-<li><b>${n(liveUnits.length)}</b>${one('subjects', 'பாடங்கள்')}</li>
-<li><b>2</b>${one('languages', 'மொழிகள்')}</li>
+<ul class="boxes reveal">
+${homeBox(`${BASE}/past-papers/`, ICON.paper, ['Previous year papers', 'முந்தைய ஆண்டு வினாத்தாள்கள்'],
+      ['The real Group 1, 2 / 2A and 4 papers, year by year.', 'உண்மையான குரூப் 1, 2 / 2A, 4 வினாத்தாள்கள், ஆண்டு வாரியாக.'],
+      [`${n(paperList.length)} papers →`, `${n(paperList.length)} வினாத்தாள்கள் →`])}
+${homeBox('#subjects', ICON.book, ['Subjects', 'பாடங்கள்'],
+      ['Topic by topic: Polity, History, Science, Geography and more.', 'பாடம் வாரியாக: அரசியலமைப்பு, வரலாறு, அறிவியல், புவியியல்...'],
+      [`${n(liveUnits.length)} subjects →`, `${n(liveUnits.length)} பாடங்கள் →`])}
+${homeBox(GUEST_PATH + '?set=' + encodeURIComponent('paper:' + paperList[0].slug), ICON.timer, ['Free test, no sign-up', 'இலவசத் தேர்வு, கணக்கு தேவையில்லை'],
+      ['20 questions from a real paper, scored with explanations.', 'உண்மையான வினாத்தாளிலிருந்து 20 வினாக்கள், விளக்கங்களுடன் மதிப்பெண்.'],
+      ['Start a free test →', 'இலவசத் தேர்வைத் தொடங்கு →'])}
+${homeBox(CA_PATH, ICON.news, ['Current affairs', 'நடப்பு நிகழ்வுகள்'],
+      ['Updated every day for TNPSC. Read it, then test yourself.', 'TNPSC-க்காக தினமும் புதுப்பிக்கப்படுகிறது.'],
+      ['Read today →', 'இன்றையதைப் படி →'])}
 </ul>
-</div>
-<div class="hero-cta">
-<a class="btn btn-brand btn-lg" href="#papers">${one('Browse the papers', 'வினாத்தாள்களைப் பாருங்க')}</a>
-<a class="btn btn-ghost btn-lg" href="${esc(APP_REGISTER)}">${one('Create a free account', 'இலவசக் கணக்கு தொடங்குங்க')}</a>
-<a class="btn btn-ghost btn-lg" href="${esc(APP_ENTRY)}">${one('Log in', 'உள்நுழை')}</a>
-</div>
-</section>
-${searchForm()}
 ${CA_STRIP_SSI}
 <h2 class="sec reveal" id="papers">${both('Choose your exam', 'உங்கள் தேர்வைத் தேர்ந்தெடுங்க')}</h2>
 <p class="sub">${both(
@@ -863,13 +903,33 @@ ${CA_STRIP_SSI}
       'ஒவ்வொரு வினாத்தாளும் வினா வினாவாகத் திறக்கும் — ஒவ்வொன்றிலும் விடையுடன்.',
     )}</p>
 ${paperSections()}
-<h2 class="sec reveal">${both('Or pick a subject', 'அல்லது ஒரு பாடத்தைத் தேர்ந்தெடுங்க')}</h2>
+<h2 class="sec reveal" id="subjects">${both('Or pick a subject', 'அல்லது ஒரு பாடத்தைத் தேர்ந்தெடுங்க')}</h2>
 <p class="sub">${both(
       'Questions from every paper, sorted the way the Group 1 2026 preliminary syllabus is built.',
       'எல்லா வினாத்தாள்களிலிருந்தும் வினாக்கள், குரூப் 1 2026 முதல்நிலைப் பாடத்திட்டப்படி வரிசைப்படுத்தப்பட்டவை.',
     )}</p>
 <ul class="grid reveal">${unitTiles}</ul>
-<div class="reveal">${promo()}</div>`,
+<section class="about reveal" id="about">
+<div>
+<h2>${both('Who we are', 'நாங்கள் யார்')}</h2>
+<p>${both(
+      `${BRAND} is a Tamil Nadu exam-preparation platform for TNPSC aspirants. Practice, mock tests, current affairs and clear explanations, in Tamil and English, on the web and the Android app, so you do not need five different sources.`,
+      `${BRAND} என்பது TNPSC தேர்வர்களுக்கான தமிழ்நாட்டுத் தேர்வுப் பயிற்சித் தளம். பயிற்சி, மாதிரித் தேர்வுகள், நடப்பு நிகழ்வுகள், தெளிவான விளக்கங்கள் அனைத்தும் தமிழிலும் ஆங்கிலத்திலும், இணையத்திலும் Android செயலியிலும் ஒரே இடத்தில்.`,
+    )}</p>
+</div>
+<ul>
+<li><a href="mailto:support@tnpscmentors.in">support@tnpscmentors.in</a></li>
+<li><a href="${TELEGRAM_URL}" target="_blank" rel="noopener">Telegram</a></li>
+<li><a href="${YOUTUBE_URL}" target="_blank" rel="noopener">YouTube</a></li>
+<li><a href="${PLAY_STORE_URL}" target="_blank" rel="noopener">${one('Get the Android app', 'Android செயலியைப் பெறுங்க')}</a></li>
+</ul>
+</section>
+<div class="reveal">${promo({
+      heading: 'Ready for a timed mock?',
+      headingTa: 'நேரக் கட்டுப்பாட்டுத் தேர்வுக்குத் தயாரா?',
+      text: 'Create a free account to take timed tests in the exam pattern, check your scores and see which topics need more practice. No card needed.',
+      textTa: 'இலவசக் கணக்கு தொடங்கி தேர்வு முறைப்படி நேரக் கட்டுப்பாட்டுத் தேர்வுகள் எழுதுங்க; மதிப்பெண்ணும் பலவீனமான பகுதிகளும் தெரியும். Card தேவையில்லை.',
+    })}</div>`,
   }),
 )
 // The hub is NOT tracked here. It now lives at `/`, and a sitemap may only

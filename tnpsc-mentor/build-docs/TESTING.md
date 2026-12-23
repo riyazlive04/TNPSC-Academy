@@ -1,5 +1,12 @@
 # Testing
 
+## Home page v2, Part A (2026-12-23)
+- Archive built from the fresh VPS export: qbank verify "No problems found" (5,650 sitemap URLs); CA archive build + verify clean; practice pages rebuilt.
+- verify.mjs flagged `#group-1` menu links as dead: the checker treated the #fragment as part of the file. Fixed in the checker (split on ? and #).
+- webPageKit test updated: the old right-sidebar class was the requirement; the user changed it to left. New assertions: left grid + order-first + content still first in DOM.
+- Headless Chrome (playwright, reduced motion) on a local server: 1366 px desktop and 320 px Tamil phone, 0 px horizontal overflow, no page errors; dropdown opens and Esc closes it; phone Menu lists everything. Bugs found + fixed: stats strip lost the shell side padding; phone menu panel was trapped by the header's backdrop-filter (position:fixed -> absolute under the header); 4 start boxes wrapped 3+1.
+- Client 247/247. Not checked: Lighthouse a11y score (A4), CA strip SSI (only on nginx).
+
 ## Guest practice (2026-12-08)
 - `server/src/__tests__/guest.test.ts` (7): attempt token round-trip, tamper → null (G4), expiry → 'expired' (G4), sample distinct/no padding, grading against the bank key + junk answers ignored (G2). All pass.
 - `scripts/qbank/verify.mjs` failed first: it treated `?set=` links as dead paths. Root cause in the checker (query string is not a file), fixed there; no links were weakened.

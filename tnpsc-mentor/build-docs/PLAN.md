@@ -1,4 +1,4 @@
-# Plan — Home page v2 + admin Site pages (2026-12-08) — AWAITING APPROVAL
+# Plan — Home page v2 + admin Site pages (2026-12-08) — Part A APPROVED + built 2026-12-23; Part B not started
 
 ## Goal and scope
 - Turn `/` into a clearly organised home page: who we are, what we do, and one box per section (papers, CA, answer keys, notifications, practice, search, app) that opens its listing page. Header gets accessible dropdown menus on every public page.

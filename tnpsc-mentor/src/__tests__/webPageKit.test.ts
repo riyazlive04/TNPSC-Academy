@@ -28,8 +28,10 @@ describe('web-page-kit', () => {
     let { PageGrid } = await import('../components/Site/PageKit')
     let html = render(PageGrid, { aside: h('p', null, 'SIDE') }, 'MAIN')
     expect(html).toContain('web:max-w-6xl')
-    expect(html).toContain('lg:grid-cols-[minmax(0,1fr)_300px]')
-    expect(html).toContain('<aside')
+    // Sidebar on the LEFT (user, 2026-12-23), but still after the content in the DOM.
+    expect(html).toContain('lg:grid-cols-[300px_minmax(0,1fr)]')
+    expect(html).toContain('lg:order-first')
+    expect(html.indexOf('MAIN')).toBeLessThan(html.indexOf('SIDE'))
 
     vi.resetModules()
     platform.IS_WEB = false

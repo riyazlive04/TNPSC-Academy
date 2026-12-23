@@ -13,8 +13,9 @@ import { AnswerKeyFooter } from '../Landing/AnswerKeyChrome'
 
 /**
  * Page container. Native keeps the page's own column width; the browser gets
- * the website's 6xl shell and, with an `aside`, the main + 300px sidebar grid
- * (stacked under 1024px). The aside is web-only.
+ * the website's 6xl shell and, with an `aside`, a 300px sidebar LEFT of the
+ * main column (user, 2026-12-23; same as the static archive). Under 1024px it
+ * stacks below the content, which stays first in the DOM. The aside is web-only.
  */
 export function PageGrid({
   children,
@@ -31,9 +32,9 @@ export function PageGrid({
   const side = IS_WEB && aside
   return (
     <div className={`mx-auto w-full px-4 ${nativeWidth} web:max-w-6xl web:sm:px-6 ${className}`}>
-      <div className={side ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start lg:gap-10' : ''}>
+      <div className={side ? 'lg:grid lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start lg:gap-10' : ''}>
         <div className="min-w-0">{children}</div>
-        {side && <aside className="mt-8 min-w-0 lg:sticky lg:top-24 lg:mt-0">{aside}</aside>}
+        {side && <aside className="mt-8 min-w-0 lg:sticky lg:top-24 lg:order-first lg:mt-0">{aside}</aside>}
       </div>
     </div>
   )

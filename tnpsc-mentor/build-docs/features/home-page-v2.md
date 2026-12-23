@@ -1,4 +1,11 @@
-# Home page v2 + admin "Site pages" (2026-12-08) — PLANNED, awaiting approval
+# Home page v2 + admin "Site pages" (2026-12-08). Part A APPROVED + BUILT 2026-12-23; Part B not started
+
+## As built (Part A, 2026-12-23)
+- Followed the user's mockup (artifact GH6fTmW2...): deep-purple hero band ("Your one-stop TNPSC preparation" + SEO sub-line inside the H1), stats strip, Start practising boxes (papers, subjects, free guest test, CA), CA SSI strip, papers by exam, subjects, Who we are, timed-mock promo, app features, FAQ, column footer.
+- **Sidebar on the LEFT** (user, 2026-12-23) on every archive page AND the SPA PageGrid. DOM order unchanged (content first), so phones and screen readers still get content first.
+- Header: `<details>` dropdowns (Past papers, Subjects, Answer keys) + plain links (Current affairs, Mock tests); phone gets one Menu button with the same lists. One open at a time, Esc/outside click closes (NAV_SCRIPT).
+- Dropped: the banner image (showed a stale 5,273 count), the sidebar group tabs + bar chart from the mockup (sidebar keeps counts), Part B.
+- Cost: average archive page 47 -> 62 kB HTML (menus + footer links), ~1-2 kB after gzip.
 
 ## Purpose
 - `/` today is the PYQ archive hub: one long page of papers and subjects. It does not say who we are, what the app does, or where Current Affairs, answer keys, notifications, practice pages and plans live. A first-time visitor (often a layperson parent or student) has to guess.

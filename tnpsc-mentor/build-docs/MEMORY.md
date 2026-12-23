@@ -2,6 +2,10 @@
 
 Long-form history lives in Claude memory + `docs/`. This file records decisions for work tracked in `build-docs/`.
 
+## Home page v2 (2026-12-23)
+- User approved building the home page; "side columns on the left". Applied to every page with a sidebar (archive, CA, practice, SPA PageGrid) because the user earlier said "whole application". Phones still stack content first.
+- H1 keeps "TNPSC previous year question papers" inside it (ranking query) as the gold sub-line.
+
 ## Guest practice (2026-12-08)
 - User approved: logged-out visitors get **3 free tests of 20 questions**, PYQ banks only (pyq/pyq2/pyq4), web only; then sign-up.
 - Why 20 not full papers: a free account gets 50 credits (= 50 questions); 3 full guest papers (600 Qs) would be a reason never to sign up.

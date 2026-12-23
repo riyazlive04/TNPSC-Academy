@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 (b)
+- feat(home-page): new home page at / from the approved mockup; header dropdown menus + phone Menu and a column footer on every static page (archive, CA, practice); side column moved to the LEFT site-wide (static pages + SPA PageGrid).
+
 ## 2026-12-23
 - feat(guest-practice): logged-out visitors get 3 free 20-question PYQ tests (pyq/pyq2/pyq4 only) from paper and subject pages via /questions/practise/?set=, then a sign-up panel. API /api/guest/{status,quiz,grade} on app.tnpscmentors.in; HMAC attempt token; 15/day per hashed IP. LIVE (277f07f).
 - feat(install-banner): web-only "Install the app" strip linking to Google Play (hidden in the native app, on iOS and on test screens; dismiss lasts 14 days). LIVE (00e8a78).

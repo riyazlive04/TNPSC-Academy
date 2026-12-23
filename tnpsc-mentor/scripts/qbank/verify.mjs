@@ -97,8 +97,8 @@ for (const f of htmlFiles) {
     const href = m[1]
     if (href !== HUB_PATH && !href.startsWith(`${BASE}/`)) continue
     totalLinks++
-    // The query string is for the page's script (the guest test's ?set=); the file is the path.
-    if (!served.has(href.split('?')[0])) problems.push(`${rel}: dead link -> ${href}`)
+    // The query string (the guest test's ?set=) and #fragment (menu jumps) are not the file.
+    if (!served.has(href.split(/[?#]/)[0])) problems.push(`${rel}: dead link -> ${href}`)
   }
 }
 
