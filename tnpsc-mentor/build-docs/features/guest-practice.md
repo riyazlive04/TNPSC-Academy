@@ -1,4 +1,4 @@
-# Guest practice: 3 free tests without login (2026-12-08) — APPROVED (3 × 20 Qs), built, migration APPLIED 2026-12-08 (grants verified: anon/authenticated none, service_role yes)
+# Guest practice: 3 free tests without login (2026-12-08) — LIVE 2026-12-23 (277f07f); migration APPLIED 2026-12-08 (grants verified: anon/authenticated none, service_role yes)
 
 ## Purpose
 A visitor from Google or WhatsApp can take a practice test straight away, with no sign-up. After 3 tests, the next one asks them to create a free account. Goal: more people start a test, and the sign-up comes once they have seen the value.

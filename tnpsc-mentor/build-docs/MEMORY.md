@@ -8,6 +8,8 @@ Long-form history lives in Claude memory + `docs/`. This file records decisions 
 - Soft limit by design: cookie `tm_guest` + DB counter + 15/day per hashed IP. Incognito resets it; it's a nudge, not security.
 - Sets come from the archive build (`server/_qbank/guest-sets.json`: ids per paper and per subject × group), so guest sets always match the public pages.
 - Signed-in visitors on the runner are sent to `/test-arena/pyq`, never the guest API.
+- Shipped 2026-12-23. guest-sets.json is gitignored and is only written by the archive build, so the qbank archive must be rebuilt ON THE VPS after any bank change or the guest sets go stale. The qbank export needs STUDIO_PASSWORD = DASHBOARD_PASSWORD in /opt/supabase-tnpsc/supabase/docker/.env.
+- Home page v2 (PLAN.md top section) is NOT built. User 2026-12-23: "there is no homepage in the application". Treat as on hold.
 
 ## Web light-only (2026-11-24)
 - User: "remove dark screen keep on white". Web is always light: `themeStore.resolve()` returns light when IS_WEB; index.html pre-paint script applies dark only inside the Capacitor app; theme toggles hidden on web (header, menu, auth, landing pages). Android keeps its light/dark/system choice. Supersedes the v1 "dark mode kept on web" decision.

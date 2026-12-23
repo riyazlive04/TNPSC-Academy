@@ -8,6 +8,8 @@
   - "No sign-up needed" bar stayed visible after the limit: `.gt-bar{display:flex}` beat `[hidden]`. Fix: `.gt-bar[hidden]{display:none}`.
   - Not checked: 320 px width (browser window would not resize).
 - Migration applied 2026-12-08. Local run blocked: server/.env.local holds a service key the self-hosted gateway rejects (401), and the gateway only answers 127.0.0.1. E2E script ready (scratchpad guest-e2e.mjs). Not yet run.
+- Pre-ship 2026-12-23: server 96/96, client 247/247, both tsc clean. Archive rebuilt on the VPS: verify.mjs "No problems found" (5,573 Qs, 5,650 sitemap URLs).
+- Live 2026-12-23 (curl against app.tnpscmentors.in, Origin tnpscmentors.in): status 3 left; quiz returns 20 Qs with no correct_answer/explanation (G2); grade returns them; tampered token 400 (G4); set `mock:1` 400 (G3); 4th draw 402 guest_limit (G1); CORS allow-origin apex + credentials; runner page 200; www 301 to apex. Not checked live: 320 px Tamil (G7), signed-in redirect (G5), 429 caps (G6).
 
 ## Question keyword search, admin in-app (2026-12-02)
 | Test | Maps to | Result |
