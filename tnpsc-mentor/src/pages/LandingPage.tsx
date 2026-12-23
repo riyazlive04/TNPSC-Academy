@@ -42,6 +42,7 @@ import { useAuthStore } from '../store/authStore'
 import { useThemeStore } from '../store/themeStore'
 import { api } from '../lib/api'
 import { trackApkDownload } from '../lib/tracking'
+import { PLAY_STORE_URL } from '../lib/playStore'
 import { ANSWER_KEY_GROUPS, ANSWER_KEY_GROUP_ORDER, PAST_ANSWER_KEY_PAGES } from '../lib/answerKeyGroups'
 import PricingCards from '../components/Landing/PricingCards'
 import FreeSampleSheet from '../components/Landing/FreeSampleSheet'
@@ -71,7 +72,6 @@ const DownloadIntentContext = createContext<() => void>(() => {})
 const APP_URL = 'https://tnpscmentors.in'
 const APP_LOGIN_URL = `${APP_URL}/login`
 const APP_REGISTER_URL = `${APP_URL}/register`
-const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.tnpscmentor.app&pcampaignid=web_share'
 const SUPPORT_EMAIL = 'support@tnpscmentors.in'
 const SUPPORT_PHONE = '+91 96777 79808' // TODO: real WhatsApp/support number
 const SUPPORT_PHONE_TEL = '+91 96777 79808' // TODO: tel:/wa.me digits

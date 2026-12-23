@@ -318,6 +318,12 @@ export function trackApkDownload(source: string): void {
   metaTrackCustom('APKDownload', { source })
 }
 
+/** The global "install the app" banner was tapped through to Google Play. */
+export function trackInstallBannerClick(source: string): void {
+  track('install_app_click', { source, store: 'google_play' })
+  metaTrackCustom('InstallAppClick', { source })
+}
+
 /** A study material file was downloaded from the Materials hub / Profile videos. */
 export function trackDownloadMaterial(params: {
   id: string

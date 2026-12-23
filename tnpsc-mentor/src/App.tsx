@@ -27,6 +27,7 @@ import SmoothScroll from './components/SmoothScroll'
 import UpdatePrompt from './components/UpdatePrompt'
 import BackButtonGuard from './components/BackButtonGuard'
 import OfflineBanner from './components/OfflineBanner'
+import InstallAppBanner from './components/InstallAppBanner'
 import { getConsent } from './lib/cookieConsent'
 import PushPrimer from './components/Onboarding/PushPrimer'
 import Toaster from './components/UI/Toaster'
@@ -251,6 +252,9 @@ export default function App() {
     <>
     <ScrollToTop />
     <SmoothScroll />
+    {/* Sits ABOVE the routes in the flow, so it is the first row of every web
+        page. Renders nothing inside the installed app or on iOS. */}
+    <InstallAppBanner />
     <Suspense fallback={<PageLoader />}>
       <AnimatedRoutes />
     </Suspense>

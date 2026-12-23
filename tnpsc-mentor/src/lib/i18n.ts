@@ -1691,6 +1691,17 @@ const STRINGS = {
     en: 'Have a code? Tap "Redeem code" in the Google Play payment screen when you check out.',
     ta: 'கோடு உள்ளதா? பணம் செலுத்தும்போது Google Play திரையில் "Redeem code" என்பதைத் தட்டவும்.',
   },
+  // ─── Install-the-app banner (web only) ─────────────────────────────────────
+  installBannerTitle: {
+    en: 'Get the TNPSC Mentors app',
+    ta: 'TNPSC Mentors செயலியைப் பெறுங்கள்',
+  },
+  installBannerSub: {
+    en: 'Faster tests, offline-friendly, free on Google Play.',
+    ta: 'வேகமான தேர்வுகள், Google Play-இல் இலவசம்.',
+  },
+  installBannerCta: { en: 'Install', ta: 'நிறுவு' },
+  installBannerClose: { en: 'Dismiss', ta: 'மூடு' },
   offlineBanner: {
     en: "You're offline — questions and results need a connection.",
     ta: 'நீங்கள் ஆஃப்லைனில் உள்ளீர்கள் — கேள்விகளுக்கும் முடிவுகளுக்கும் இணைப்பு தேவை.',
