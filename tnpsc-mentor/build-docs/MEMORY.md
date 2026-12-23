@@ -2,6 +2,13 @@
 
 Long-form history lives in Claude memory + `docs/`. This file records decisions for work tracked in `build-docs/`.
 
+## Guest practice (2026-12-08)
+- User approved: logged-out visitors get **3 free tests of 20 questions**, PYQ banks only (pyq/pyq2/pyq4), web only; then sign-up.
+- Why 20 not full papers: a free account gets 50 credits (= 50 questions); 3 full guest papers (600 Qs) would be a reason never to sign up.
+- Soft limit by design: cookie `tm_guest` + DB counter + 15/day per hashed IP. Incognito resets it; it's a nudge, not security.
+- Sets come from the archive build (`server/_qbank/guest-sets.json`: ids per paper and per subject × group), so guest sets always match the public pages.
+- Signed-in visitors on the runner are sent to `/test-arena/pyq`, never the guest API.
+
 ## Web light-only (2026-11-24)
 - User: "remove dark screen keep on white". Web is always light: `themeStore.resolve()` returns light when IS_WEB; index.html pre-paint script applies dark only inside the Capacitor app; theme toggles hidden on web (header, menu, auth, landing pages). Android keeps its light/dark/system choice. Supersedes the v1 "dark mode kept on web" decision.
 

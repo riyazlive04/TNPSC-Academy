@@ -1,5 +1,14 @@
 # Testing
 
+## Guest practice (2026-12-08)
+- `server/src/__tests__/guest.test.ts` (7): attempt token round-trip, tamper → null (G4), expiry → 'expired' (G4), sample distinct/no padding, grading against the bank key + junk answers ignored (G2). All pass.
+- `scripts/qbank/verify.mjs` failed first: it treated `?set=` links as dead paths. Root cause in the checker (query string is not a file), fixed there; no links were weakened.
+- Browser preview 2026-12-09 (built pages on :4178 + a scratchpad stand-in for /api/guest, since the local key can't reach the DB): 3 tests, results with explanations + KaTeX, sign-up panel after the 3rd, reload keeps it locked. Bugs found and fixed:
+  - Tamil mode showed BLANK questions: 2,291 of 5,273 PYQs have no Tamil text and the English span carried `l-en`. Fix in the runner's `pair()`: no Tamil → English span has no language class.
+  - "No sign-up needed" bar stayed visible after the limit: `.gt-bar{display:flex}` beat `[hidden]`. Fix: `.gt-bar[hidden]{display:none}`.
+  - Not checked: 320 px width (browser window would not resize).
+- Migration applied 2026-12-08. Local run blocked: server/.env.local holds a service key the self-hosted gateway rejects (401), and the gateway only answers 127.0.0.1. E2E script ready (scratchpad guest-e2e.mjs). Not yet run.
+
 ## Question keyword search, admin in-app (2026-12-02)
 | Test | Maps to | Result |
 |---|---|---|

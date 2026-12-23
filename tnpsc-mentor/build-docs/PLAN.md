@@ -1,3 +1,22 @@
+# Plan — Home page v2 + admin Site pages (2026-12-08) — AWAITING APPROVAL
+
+## Goal and scope
+- Turn `/` into a clearly organised home page: who we are, what we do, and one box per section (papers, CA, answer keys, notifications, practice, search, app) that opens its listing page. Header gets accessible dropdown menus on every public page.
+- Superadmin-only "Site pages" tab listing every public URL from the sitemaps, grouped and searchable. Google index status is phase 2 (needs a Search Console service account).
+- Out of scope: moving any existing URL, changing the logged-in app, a new landing SPA page.
+
+## Project memory respected
+- `/` stays the static archive hub (url-restructure-oct2026); ranking wording kept in title/H1 (seo-recovery-plan).
+- SSI CA strip kept (home-ca-carousel). No long dashes on public pages. Tamil width rule.
+
+## Features (build order)
+1. Shared header dropdowns + footer columns (render.mjs, archive.css) — features/home-page-v2.md Part A
+2. Home page sections (build.mjs hub) — Part A
+3. Rebuild + verify all three static archives, deploy archive only
+4. Superadmin Site pages endpoint + tab — Part B
+5. (Phase 2, needs user) Search Console indexed status
+6. Guest practice: 3 free 20-question PYQ tests without login, then sign-up — features/guest-practice.md
+
 # Plan — Keyword search on the question archive (2026-12-02) — AWAITING APPROVAL
 
 ## Goal and scope

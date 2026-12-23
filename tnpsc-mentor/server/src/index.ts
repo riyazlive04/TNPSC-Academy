@@ -30,6 +30,7 @@ import notificationRoutes from './routes/notifications.js'
 import alertRoutes from './routes/alerts.js'
 import thirukuralRoutes from './routes/thirukural.js'
 import practiceRoutes from './routes/practice.js'
+import guestRoutes from './routes/guest.js'
 import materialRoutes from './routes/materials.js'
 import caMagazineRoutes from './routes/caMagazine.js'
 import caQuestionsRoutes from './routes/caQuestions.js'
@@ -126,6 +127,7 @@ app.use('/api/notifications', notificationRoutes)
 app.use('/api/alerts', alertRoutes)
 app.use('/api/thirukural', thirukuralRoutes)
 app.use('/api/practice', practiceRoutes)
+app.use('/api/guest', guestRoutes)
 app.use('/api/materials', materialRoutes)
 app.use('/api/ca-magazine', caMagazineRoutes)
 app.use('/api/ca-questions', caQuestionsRoutes)

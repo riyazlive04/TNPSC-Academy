@@ -97,7 +97,8 @@ for (const f of htmlFiles) {
     const href = m[1]
     if (href !== HUB_PATH && !href.startsWith(`${BASE}/`)) continue
     totalLinks++
-    if (!served.has(href)) problems.push(`${rel}: dead link -> ${href}`)
+    // The query string is for the page's script (the guest test's ?set=); the file is the path.
+    if (!served.has(href.split('?')[0])) problems.push(`${rel}: dead link -> ${href}`)
   }
 }
 

@@ -28,11 +28,12 @@
 // Only the question pages carry content; the rest exist to get a crawler to
 // them and to give a visitor somewhere to go next.
 
-import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync } from 'node:fs'
 import { resolve, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { UNIT_OTHER, ALL_UNITS, resolveUnit, slugify } from './taxonomy.mjs'
 import { findRepeats } from './repeats.mjs'
+import { guestCta, guestRunnerPage, GUEST_CSS, GUEST_PATH } from './guest.mjs'
 import { findSimilar, conceptReport } from './similar.mjs'
 import {
   CSS, ORIGIN, BASE, HUB_PATH, BRAND,
@@ -486,7 +487,14 @@ setFooterUnits(liveUnits.map((u) => u.def).filter((d) => d.key !== UNIT_OTHER.ke
 
 console.log(`\nWriting to ${OUT}`)
 rmSync(OUT, { recursive: true, force: true })
-write('archive.css', CSS)
+write('archive.css', CSS + GUEST_CSS)
+// Self-hosted KaTeX for the guest test runner: the CSP allows scripts from 'self' only.
+for (const f of ['katex.min.js', 'katex.min.css', 'contrib/auto-render.min.js']) {
+  write(`katex/${f.replace('contrib/', '')}`, readFileSync(resolve(ROOT, 'node_modules/katex/dist', f)))
+}
+for (const f of readdirSync(resolve(ROOT, 'node_modules/katex/dist/fonts')).filter((x) => x.endsWith('.woff2'))) {
+  write(`katex/fonts/${f}`, readFileSync(resolve(ROOT, 'node_modules/katex/dist/fonts', f)))
+}
 for (const f of [
   'logo-mark.png',
   'social.png',
@@ -938,6 +946,39 @@ track(`${BASE}/past-papers/`, 0.8, 'weekly')
 
 // ─── Unit and topic pages ────────────────────────────────────────────────────
 
+// ─── Guest practice sets ─────────────────────────────────────────────────────
+// Question ids per free-test set, for server/src/routes/guest.ts. Kept in
+// server/_qbank (not served): the server on the box reads it from there.
+const GUEST_GROUP = { pyq: 'g1', pyq2: 'g2', pyq4: 'g4' }
+const guestSets = {}
+const guestLabels = {}
+const addSet = (set, label, labelTa, qs) => {
+  guestSets[set] = qs.map((q) => q.id)
+  guestLabels[set] = [label, labelTa]
+}
+for (const p of paperList) addSet(`paper:${p.slug}`, `${p.label} ${p.year}`, `${GROUP_TA[p.label] ?? p.label} ${p.year}`, p.questions)
+function unitTestChoices(u) {
+  const all = guestSets[`unit:${u.def.key}`]?.length ?? 0
+  return [
+    { set: `unit:${u.def.key}`, label: 'All exams', labelTa: 'எல்லாத் தேர்வுகளும்', count: all },
+    ...Object.entries(GROUP_LABELS).map(([cat, g]) => ({
+      set: `unit:${u.def.key}:${GUEST_GROUP[cat]}`, label: g.label, labelTa: g.labelTa,
+      count: guestSets[`unit:${u.def.key}:${GUEST_GROUP[cat]}`]?.length ?? 0,
+    // A subject asked in one exam only (English: Group 2) would repeat "All exams".
+    })).filter((c) => c.count < all),
+  ]
+}
+for (const u of liveUnits) {
+  addSet(`unit:${u.def.key}`, u.def.en, u.def.ta, u.questions)
+  for (const [cat, g] of Object.entries(GROUP_LABELS)) {
+    const qs = u.questions.filter((q) => q.category === cat)
+    if (qs.length) addSet(`unit:${u.def.key}:${GUEST_GROUP[cat]}`, `${u.def.en} · ${g.label}`, `${u.def.ta} · ${g.labelTa}`, qs)
+  }
+}
+writePage(GUEST_PATH, guestRunnerPage(guestLabels))
+mkdirSync(resolve(ROOT, 'server/_qbank'), { recursive: true })
+writeFileSync(resolve(ROOT, 'server/_qbank/guest-sets.json'), JSON.stringify(guestSets))
+
 for (const u of liveUnits) {
   const topicRows = u.topicList.length
     ? `<h2 class="sec">${both(`Topics in ${u.def.en}`, 'இந்தப் பாடத்தின் பிரிவுகள்')}</h2>
@@ -976,7 +1017,7 @@ for (const u of liveUnits) {
       ...(u.topicList.length ? [{ value: n(u.topicList.length), label: 'topics', labelTa: 'பிரிவுகள்' }] : []),
       ...(u.def.weight ? [{ value: String(u.def.weight), label: 'marks in 2026', labelTa: 'மதிப்பெண் 2026' }] : []),
     ],
-    extraBody: topicRows,
+    extraBody: guestCta(unitTestChoices(u)) + topicRows,
     sidebar: [subjectsBox(u.def.key), topicsBox(u), papersBox()],
   })
 
@@ -1027,7 +1068,7 @@ for (const p of paperList) {
       { value: n(p.questions.length), label: 'questions', labelTa: 'வினாக்கள்' },
       { value: String(p.year), label: 'exam year', labelTa: 'தேர்வு ஆண்டு' },
     ],
-    extraBody: key
+    extraBody: guestCta([{ set: `paper:${p.slug}`, label: 'Start a free test', labelTa: 'இலவசத் தேர்வைத் தொடங்கு', count: p.questions.length }]) + (key
       ? `<p class="sub">${en(
           `Looking for the key on its own? The <a href="${esc(key)}">TNPSC ${esc(p.label)} ${p.year} answer key</a> ` +
             `lists every answer in order, with a PDF to download.`,
@@ -1035,7 +1076,7 @@ for (const p of paperList) {
           `விடைகள் மட்டும் வேண்டுமா? <a href="${esc(key)}">TNPSC ${esc(p.label)} ${p.year} விடைக்குறிப்பு</a> ` +
             `பக்கத்தில் எல்லா விடைகளும் வரிசையாக, PDF-உடன்.`,
         )}</p>`
-      : '',
+      : ''),
     sidebar: [papersBox(p.slug), subjectsBox()],
   })
 }
